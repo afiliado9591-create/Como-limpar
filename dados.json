@@ -240,5 +240,71 @@
     "nao_fazer": "Nunca aplique em porcelanato, mármore, granito polido ou cerâmica esmaltada, pois queima o brilho; não misture com água sanitária nem deixe secar ao sol sobre a pedra.",
     "produto_principal": "p21",
     "tags_produtos": ["limpa-pedra", "escova-furadeira", "coringa"]
+  },
+  {
+    "id": "limpar-inox",
+    "titulo": "Como limpar inox",
+    "superficie": "Aço inox",
+    "sujeira": "Manchas, marcas de dedo e oxidação leve",
+    "palavras_chave": ["inox", "aco inox", "geladeira inox", "pia inox", "mancha inox", "brilho inox"],
+    "resposta_voz": "Para limpar inox, aplique um limpador desoxidante próprio para aço inox com pano de microfibra macio, sempre acompanhando o sentido das fibras. Finalize com um pano seco para evitar marcas d'água.",
+    "nao_fazer": "Não use palha de aço comum, esponja abrasiva verde, cloro puro ou produtos com ácido forte, pois riscam e mancham o inox de forma permanente.",
+    "tags_produtos": ["inox"],
+    "produto_principal": "limpador-aco-inox-quimatic-500ml"
+  },
+  {
+    "id": "limpar-janelas-esquadrias-aluminio",
+    "titulo": "Como limpar janelas e esquadrias de alumínio",
+    "superficie": "Alumínio (janelas e esquadrias)",
+    "sujeira": "Poeira encardida, fuligem e perda de brilho",
+    "palavras_chave": ["aluminio", "janela", "esquadria", "esquadrias", "porta aluminio", "anodizado"],
+    "resposta_voz": "Para limpar janelas e esquadrias de alumínio, remova o pó solto com pincel ou pano seco e aplique um limpador específico para alumínio com esponja macia. Enxágue bem e seque os trilhos para não acumular sujeira.",
+    "nao_fazer": "Não use soda cáustica, limpa-pedra ácido ou lã de aço, que corroem o acabamento anodizado e deixam o alumínio escuro.",
+    "tags_produtos": ["aluminio"],
+    "produto_principal": "limpador-janela-esquadria-aluminio-brilho"
+  },
+  {
+    "id": "limpar-couro",
+    "titulo": "Como limpar couro",
+    "superficie": "Couro e sintéticos",
+    "sujeira": "Oleosidade, encardido e ressecamento",
+    "palavras_chave": ["couro", "banco de couro", "sofa de couro", "sintetico", "hidratar couro", "courvin"],
+    "resposta_voz": "Para limpar couro, aplique um limpador específico para couro com espuma ou pano de microfibra sem encharcar. Após remover a sujeira e secar, finalize com hidratante próprio para manter o material macio.",
+    "nao_fazer": "Não use álcool, solventes, água sanitária ou escova dura, pois ressecam, descascam e trincam o couro.",
+    "tags_produtos": ["couro"],
+    "produto_principal": "kit-limpeza-hidratacao-couro-vonixx-500ml"
+  },
+  {
+    "id": "limpar-ferrugem-piso-esmalte-ceramica",
+    "titulo": "Como limpar ferrugem de piso esmalte cerâmica",
+    "superficie": "Piso esmaltado e cerâmica",
+    "sujeira": "Manchas de ferrugem",
+    "palavras_chave": ["ferrugem", "piso", "ceramica", "esmalte", "mancha ferrugem", "tira ferrugem"],
+    "resposta_voz": "Para tirar ferrugem de piso esmaltado ou cerâmica, aplique um removedor de ferrugem indicado para pisos e cerâmicas sobre a mancha, aguarde o tempo do rótulo, esfregue com escova adequada e enxágue em abundância.",
+    "nao_fazer": "Não misture removedor de ferrugem com água sanitária e não deixe o produto secar no rejunte ou em superfícies sensíveis fora da indicação.",
+    "tags_produtos": ["ferrugem-piso"],
+    "produto_principal": "removedor-ferrugem-piso-ceramica-500ml"
+  },
+  {
+    "id": "limpar-lubrificar-fechaduras",
+    "titulo": "Como limpar e lubrificar fechaduras",
+    "superficie": "Fechaduras e cadeados",
+    "sujeira": "Travamento, oxidação interna e atrito",
+    "palavras_chave": ["fechadura", "cadeado", "lubrificar", "desencravar", "chave dura", "grafite"],
+    "resposta_voz": "Para destravar e cuidar de fechaduras, aplique um desencravante no miolo para soltar sujeira e oxidação, acione a chave algumas vezes e finalize com lubrificante seco, como grafite em pó, onde o rótulo pedir.",
+    "nao_fazer": "Não exagere em óleos grossos de cozinha ou graxa pesada dentro do cilindro, pois grudam poeira e travam a fechadura de novo.",
+    "tags_produtos": ["fechaduras"],
+    "produto_principal": "desencravante-fechaduras-300ml-spray"
+  },
+  {
+    "id": "limpar-carpete-carros",
+    "titulo": "Como limpar carpete de carros",
+    "superficie": "Carpete e estofados automotivos",
+    "sujeira": "Terra, poeira, respingos e encardido",
+    "palavras_chave": ["carpete", "carro", "automotivo", "banco carro", "estofado carro", "tapete carro"],
+    "resposta_voz": "Para limpar carpete de carro, aspire bem a área, aplique um limpador de carpetes e estofados automotivos, esfregue com escova macia e remova o excesso com pano úmido ou extratora. Deixe secar bem antes de fechar o veículo.",
+    "nao_fazer": "Não encharque o assoalho sem ventilação nem use detergente comum em excesso, que deixa espuma difícil de tirar e causa cheiro de mofo.",
+    "tags_produtos": ["carpete-carro"],
+    "produto_principal": "prot-carp-20-5l-protelim"
   }
-]
+ ]
