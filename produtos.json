@@ -304,5 +304,32 @@
     "imagem_url": "",
     "tags": ["carpete-carro"],
     "link_afiliado": "https://meli.la/1zNkTv2"
+  },
+  {
+    "id": "limpa-revitaliza-granito-marmores-black-to-black",
+    "nome": "Limpa Revitaliza Granito Marmores Black To Black",
+    "descricao": "Limpa, realça a cor e devolve brilho para bancadas e pisos de mármore e granito escuros.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["marmore-granito"],
+    "link_afiliado": "https://meli.la/2bfiyfH"
+  },
+  {
+    "id": "limpa-granito-marmore-realca-cor-claras-brilho",
+    "nome": "Limpa Granito Mármore Realça Cor Claras Brilho Revitalizador",
+    "descricao": "Revitalizador indicado para limpeza e brilho em mármores e granitos de tonalidade clara.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["marmore-granito"],
+    "link_afiliado": "https://meli.la/2PVdbL2"
+  },
+  {
+    "id": "solucao-limpadora-pvc-1000ml-tigre",
+    "nome": "Solução Limpadora Pvc 1.000ml - Tigre",
+    "descricao": "Solução específica para limpeza e remoção de sujeiras em superfícies e forros de PVC.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["forro-pvc"],
+    "link_afiliado": "https://meli.la/1f7mM32"
   }
-]
+ ]
