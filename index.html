@@ -17,6 +17,8 @@
       --muted: #6b7280;
       --ml: #ffe600;
       --ml-text: #111827;
+      --voice-speaking: #16a34a;
+      --voice-idle: #ea580c;
     }
     * { box-sizing: border-box; }
     body {
@@ -135,6 +137,16 @@
       color: var(--text);
       padding: 8px 14px;
       font-size: 0.88rem;
+    }
+    .btn-stop {
+      background: var(--voice-idle);
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    .btn-stop.speaking {
+      background: var(--voice-speaking);
+      color: #fff;
     }
     .alert-box {
       background: var(--danger-bg);
@@ -283,6 +295,8 @@
     let baseDados = [];
     let catalogoProdutos = [];
     let falaTimer = null;
+    let vozAtiva = false;
+    let vozWatchdog = null;
     const stopwords = new Set([
       "como","tirar","limpar","remover","fazer","para","com","sem","por",
       "uma","uns","umas","que","qual","quais","onde","sobre","esta","esse",
@@ -306,6 +320,30 @@
         .filter(t => t.length > 1 && !stopwords.has(t));
     }
 
+    function sincronizarBotaoVoz() {
+      const btnParar = document.getElementById("btnParar");
+      if (!btnParar) return;
+      const falando = vozAtiva || (
+        "speechSynthesis" in window &&
+        (window.speechSynthesis.speaking || window.speechSynthesis.pending)
+      );
+      btnParar.classList.toggle("speaking", falando);
+      btnParar.textContent = falando ? "⏹ Parar voz (falando)" : "⏹ Parar voz";
+    }
+
+    function iniciarWatchdogVoz() {
+      clearInterval(vozWatchdog);
+      vozWatchdog = setInterval(() => {
+        const synth = window.speechSynthesis;
+        if (!synth) return;
+        if (vozAtiva && !synth.speaking && !synth.pending && !falaTimer) {
+          vozAtiva = false;
+          clearInterval(vozWatchdog);
+        }
+        sincronizarBotaoVoz();
+      }, 250);
+    }
+
     function falar(texto) {
       if (!("speechSynthesis" in window)) return;
       const synth = window.speechSynthesis;
@@ -323,21 +361,46 @@
         || vozes.find(v => (v.lang || "").toLowerCase().startsWith("pt"));
       if (vozPt) utter.voice = vozPt;
 
-      utter.onerror = () => {};
+      const finalizar = () => {
+        vozAtiva = false;
+        clearInterval(vozWatchdog);
+        sincronizarBotaoVoz();
+      };
+
+      utter.onstart = () => {
+        vozAtiva = true;
+        sincronizarBotaoVoz();
+        iniciarWatchdogVoz();
+      };
+      utter.onend = finalizar;
+      utter.onerror = finalizar;
+
+      const disparar = () => {
+        try {
+          if (synth.paused) synth.resume();
+          vozAtiva = true;
+          sincronizarBotaoVoz();
+          iniciarWatchdogVoz();
+          synth.speak(utter);
+        } catch (_) {
+          finalizar();
+        }
+      };
 
       try {
         if (synth.paused) synth.resume();
         if (synth.speaking || synth.pending) {
           synth.cancel();
           falaTimer = setTimeout(() => {
-            synth.resume();
-            synth.speak(utter);
+            falaTimer = null;
+            disparar();
           }, 140);
         } else {
-          synth.resume();
-          synth.speak(utter);
+          disparar();
         }
-      } catch (_) {}
+      } catch (_) {
+        finalizar();
+      }
     }
 
     function pararVoz() {
@@ -346,6 +409,9 @@
         falaTimer = null;
       }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      vozAtiva = false;
+      clearInterval(vozWatchdog);
+      sincronizarBotaoVoz();
     }
 
     async function carregarBases() {
@@ -448,7 +514,7 @@
           <p>${item.resposta_voz}</p>
           <div class="voice-controls">
             <button type="button" class="btn-voice" id="btnOuvir">🔊 Ouvir novamente</button>
-            <button type="button" class="btn-voice" id="btnParar">⏹ Parar voz</button>
+            <button type="button" class="btn-stop" id="btnParar">⏹ Parar voz</button>
           </div>
           <div class="alert-box">
             <strong>O que NÃO fazer:</strong> ${item.nao_fazer}
@@ -482,6 +548,7 @@
       atualizarFlutuante(`Para: ${item.superficie}`, prods[0] || null);
       document.getElementById("btnOuvir").onclick = () => falar(textoVoz);
       document.getElementById("btnParar").onclick = pararVoz;
+      sincronizarBotaoVoz();
       if (autoFalar) falar(textoVoz);
     }
 
@@ -521,6 +588,7 @@
         </div>
       `;
       atualizarFlutuante("Item coringa recomendado", coringas[0] || null);
+      sincronizarBotaoVoz();
       falar(msg);
     }
 
