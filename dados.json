@@ -7,6 +7,7 @@
     "palavras_chave": ["xixi", "urina", "cachorro", "gato", "pet", "sofa", "estofado", "cheiro", "odor"],
     "resposta_voz": "Primeiro absorva o excesso com papel toalha pressionando sem esfregar. Em seguida, aplique um eliminador enzimático próprio para pets e deixe agir pelo tempo do rótulo para quebrar as moléculas do odor.",
     "nao_fazer": "Não use água sanitária nem produtos com amônia, pois fixam o cheiro e podem manchar o tecido.",
+    "produto_principal": "p1",
     "tags_produtos": ["eliminador-enzimatico", "microfibra", "extratora"]
   },
   {
@@ -17,6 +18,7 @@
     "palavras_chave": ["mofo", "bolor", "teto", "banheiro", "parede", "preto", "fungo"],
     "resposta_voz": "Ventile bem o banheiro e use luvas e máscara. Aplique um produto antimofo adequado, aguarde agir, remova com pano úmido e espere secar completamente antes de aplicar tinta antimofo fosca se o problema voltar.",
     "nao_fazer": "Nunca misture água sanitária com vinagre, amônia ou desinfetante ácido, pois gera gases tóxicos.",
+    "produto_principal": "p17",
     "tags_produtos": ["antimofo", "tinta-antimofo", "microfibra"]
   },
   {
@@ -27,6 +29,7 @@
     "palavras_chave": ["gordura", "incrustada", "forno", "fogao", "coifa", "queimada", "crosta"],
     "resposta_voz": "Aplique um desengordurante alcalino específico para limpeza pesada sobre a superfície fria ou morna, deixe agir de 5 a 10 minutos para amolecer a crosta e esfregue com escova macia antes de remover com pano úmido.",
     "nao_fazer": "Não use palha de aço nem lâminas em inox escovado ou vidro temperado para não riscar.",
+    "produto_principal": "p3",
     "tags_produtos": ["desengordurante", "escova-furadeira", "microfibra"]
   },
   {
@@ -37,6 +40,7 @@
     "palavras_chave": ["vinho", "mancha", "sofa", "tapete", "estofado", "tinto", "derramou"],
     "resposta_voz": "Aja rápido: pressione papel toalha seco para absorver o máximo possível sem espalhar. Depois aplique um limpador de estofados neutro ou tira-manchas específico para tecidos e retire com pano limpo levemente úmido.",
     "nao_fazer": "Não esfregue com força nem use água quente, pois o calor fixa o pigmento do vinho na fibra.",
+    "produto_principal": "p6",
     "tags_produtos": ["limpa-estofados", "microfibra", "extratora"]
   },
   {
@@ -47,6 +51,7 @@
     "palavras_chave": ["ferrugem", "porcelanato", "piso", "ceramica", "mancha", "oxido"],
     "resposta_voz": "Aplique um removedor de ferrugem próprio para porcelanato apenas sobre a mancha, deixe agir conforme o fabricante sem deixar secar e enxágue com bastante água e detergente neutro.",
     "nao_fazer": "Não use ácido muriático nem limpa-pedra comum em porcelanato polido ou acetinado, pois queima o esmalte.",
+    "produto_principal": "p7",
     "tags_produtos": ["removedor-ferrugem", "microfibra", "coringa"]
   },
   {
@@ -57,6 +62,7 @@
     "palavras_chave": ["inox", "geladeira", "marca", "dedo", "mancha", "aco", "escovado"],
     "resposta_voz": "Passe um pano de microfibra levemente umedecido com limpador específico para inox ou detergente neutro diluído, sempre acompanhando o sentido das fibras. Finalize com outro pano seco.",
     "nao_fazer": "Não use palha de aço, cloro ou álcool puro em excesso, pois riscam ou mancham o acabamento.",
+    "produto_principal": "p8",
     "tags_produtos": ["limpa-inox", "microfibra", "coringa"]
   },
   {
@@ -67,6 +73,7 @@
     "palavras_chave": ["box", "vidro", "limo", "sabao", "banheiro", "incrustado", "esbranquicado"],
     "resposta_voz": "Aplique um desincrustante próprio para vidro ou solução suave de limpeza de box, deixe agir por alguns minutos e esfregue com esponja macia ou escova giratória. Enxágue bem e puxe com rodo.",
     "nao_fazer": "Não use lâmina de estilete a seco nem abrasivos que risquem o vidro ou danifiquem a vedação.",
+    "produto_principal": "p9",
     "tags_produtos": ["limpa-vidros", "escova-furadeira", "microfibra"]
   },
   {
@@ -77,6 +84,7 @@
     "palavras_chave": ["rejunte", "piso", "encardido", "escuro", "banheiro", "cozinha", "escova"],
     "resposta_voz": "Aplique um limpador específico para rejuntes ou detergente neutro com bicarbonato, deixe agir alguns minutos e esfregue com escova de cerdas firmes ou acoplada à furadeira. Enxágue bem.",
     "nao_fazer": "Não use ácido forte em rejunte colorido ou epóxi sem teste prévio, pois desbota e corrói.",
+    "produto_principal": "p4",
     "tags_produtos": ["escova-furadeira", "desincrustante-acido", "microfibra"]
   },
   {
@@ -87,6 +95,7 @@
     "palavras_chave": ["colchao", "suor", "amarelo", "mancha", "cama", "odor"],
     "resposta_voz": "Aspire bem o colchão, aplique uma névoa leve de limpador enzimático ou de estofados com pano úmido e deixe secar com ventilação total antes de forrar de novo.",
     "nao_fazer": "Não encharque o colchão nem use ferro quente direto, pois a umidade interna cria mofo.",
+    "produto_principal": "p6",
     "tags_produtos": ["limpa-estofados", "eliminador-enzimatico", "extratora"]
   },
   {
@@ -97,6 +106,7 @@
     "palavras_chave": ["panela", "queimada", "fundo", "preto", "queimou", "aluminio", "cozinha"],
     "resposta_voz": "Cubra o fundo com água quente e detergente ou bicarbonato, ferva por alguns minutos para soltar a crosta e finalize com esponja não abrasiva.",
     "nao_fazer": "Não use palha de aço agressiva em antiaderente riscado nem misture produtos químicos na panela quente.",
+    "produto_principal": "p3",
     "tags_produtos": ["desengordurante", "bicarbonato-neutro", "microfibra"]
   },
   {
@@ -107,6 +117,7 @@
     "palavras_chave": ["notebook", "teclado", "tela", "monitor", "poeira", "pc", "computador"],
     "resposta_voz": "Desligue o aparelho e retire da tomada. Remova migalhas com pincel seco ou ar, e passe microfibra levemente umedecida com limpador próprio para telas sem escorrer.",
     "nao_fazer": "Não borrife líquido direto na tela nem use álcool comum, acetona ou limpa-vidros doméstico.",
+    "produto_principal": "p11",
     "tags_produtos": ["limpa-telas", "escova-detalhes", "microfibra"]
   },
   {
@@ -117,6 +128,7 @@
     "palavras_chave": ["couro", "sofa", "poltrona", "hidratar", "banco", "ressecado"],
     "resposta_voz": "Limpe com pano de microfibra levemente úmido e sabão neutro específico para couro, seque bem e aplique um hidratante de couro em camada fina.",
     "nao_fazer": "Não use álcool, solventes ou escovas duras, que ressecam e descascam o couro.",
+    "produto_principal": "p12",
     "tags_produtos": ["limpa-couro", "microfibra", "coringa"]
   },
   {
@@ -127,6 +139,7 @@
     "palavras_chave": ["vaso", "sanitario", "privada", "crosta", "amarelo", "banheiro", "pedra"],
     "resposta_voz": "Feche a ventilação com janela aberta e luvas, aplique um limpador desincrustante próprio para louças sanitárias sob a borda, aguarde o tempo do rótulo e esfregue com escova sanitária.",
     "nao_fazer": "Nunca misture água sanitária com limpa-pedras ou ácidos, pois libera gás tóxico.",
+    "produto_principal": "p10",
     "tags_produtos": ["desincrustante-acido", "coringa"]
   },
   {
@@ -137,6 +150,7 @@
     "palavras_chave": ["chiclete", "goma", "roupa", "calca", "grudado", "tecido"],
     "resposta_voz": "Endureça o chiclete com gelo dentro de um saco plástico por alguns minutos para ele soltar em blocos; depois remova restos com espátula plástica e lave normalmente.",
     "nao_fazer": "Não passe ferro quente por cima do chiclete antes de remover, pois derrete ainda mais na fibra.",
+    "produto_principal": "p13",
     "tags_produtos": ["removedor-chiclete", "microfibra"]
   },
   {
@@ -147,6 +161,7 @@
     "palavras_chave": ["cortina", "box", "mofo", "plastico", "pvc", "banheiro"],
     "resposta_voz": "Retire a cortina, deixe de molho em água com detergente neutro ou produto antimofo compatível com PVC, esfregue suavemente e enxágue bem antes de pendurar.",
     "nao_fazer": "Não use água fervente que encolha ou deforme o plástico do PVC.",
+    "produto_principal": "p17",
     "tags_produtos": ["antimofo", "microfibra", "coringa"]
   },
   {
@@ -157,6 +172,7 @@
     "palavras_chave": ["ar condicionado", "split", "filtro", "poeira", "cheiro", "limpar"],
     "resposta_voz": "Desligue o aparelho no disjuntor, abra a tampa, retire as telas dos filtros e lave em água corrente morna com detergente neutro. Seque totalmente na sombra antes de recolocar.",
     "nao_fazer": "Não coloque filtros úmidos de volta nem use solventes ou jato de alta pressão nas aletas internas.",
+    "produto_principal": "p16",
     "tags_produtos": ["escova-detalhes", "microfibra", "coringa"]
   },
   {
@@ -167,6 +183,7 @@
     "palavras_chave": ["giz", "cera", "lapis", "parede", "crianca", "risco", "rabisco"],
     "resposta_voz": "Teste primeiro em um canto escondido: use esponja mágica ou pano macio com detergente neutro em movimentos leves, sem pressionar demais para não tirar a tinta.",
     "nao_fazer": "Não esfregue com lixa ou solvente forte em tinta fosca, pois abre marca brilhante.",
+    "produto_principal": "p15",
     "tags_produtos": ["bicarbonato-neutro", "microfibra", "coringa"]
   },
   {
@@ -177,6 +194,7 @@
     "palavras_chave": ["tenis", "branco", "sola", "entressola", "calcado", "sujo"],
     "resposta_voz": "Retire os cadarços e palmilhas, escove o excesso de terra a seco e limpe a borracha e o tecido com espuma de sabão neutro e escova macia. Seque à sombra.",
     "nao_fazer": "Não deixe de molho por horas nem seque direto no sol forte ou secadora, pois amarela e descola.",
+    "produto_principal": "p16",
     "tags_produtos": ["escova-detalhes", "microfibra", "coringa"]
   },
   {
@@ -187,6 +205,7 @@
     "palavras_chave": ["microondas", "micro-ondas", "gordura", "respingo", "cheiro", "comida"],
     "resposta_voz": "Aqueça um recipiente com água e rodelas de limão ou vinagre diluído por alguns minutos para soltar o vapor, aguarde esfriar e passe pano de microfibra úmido.",
     "nao_fazer": "Não use esponja abrasiva metálica nas paredes internas nem borrife produto direto nas frestas.",
+    "produto_principal": "p14",
     "tags_produtos": ["tira-gordura-frio", "microfibra", "coringa"]
   },
   {
@@ -197,6 +216,7 @@
     "palavras_chave": ["oleo", "carro", "garagem", "concreto", "calcada", "graxa", "vazamento"],
     "resposta_voz": "Cubra o óleo fresco com absorvente seco para soltar o excesso, varra e aplique desengraxante alcalino pesado ou detergente automotivo esfregando com vassoura dura. Enxágue bem.",
     "nao_fazer": "Não jogue gasolina ou solvente inflamável na garagem nem use em áreas sem ventilação.",
+    "produto_principal": "p3",
     "tags_produtos": ["desengordurante", "tira-gordura-frio", "escova-furadeira"]
   },
   {
@@ -207,6 +227,7 @@
     "palavras_chave": ["madeira", "moveis", "mdf", "laminado", "piso", "manchar", "brilho", "estante", "armario"],
     "resposta_voz": "Tire o pó seco primeiro com pano de microfibra ou vassoura macia. Em seguida, aplique um limpador próprio para madeira, laminado ou MDF com pano levemente umedecido e finalize com pano seco.",
     "nao_fazer": "Não encharque madeira nem MDF com água ou balde direto, pois estufa e mancha; evite solventes fortes, cloro ou esponja abrasiva.",
+    "produto_principal": "p19",
     "tags_produtos": ["limpa-madeira-laminado", "limpa-mdf", "microfibra"]
   },
   {
@@ -217,6 +238,7 @@
     "palavras_chave": ["pedra", "pedras", "miracema", "sao tome", "ardosia", "calcada", "quintal", "sujeira", "pesada", "encardido", "limo", "limpa pedra"],
     "resposta_voz": "Use luvas de borracha e calçado fechado, molhe a pedra antes para abrir os poros, dilua o Limpa Pedra Original Cris Água em balde plástico conforme a sujeira no rótulo, espalhe sem deixar secar, esfregue com vassoura de cerdas duras por alguns minutos e enxágue com bastante água até sair toda a espuma.",
     "nao_fazer": "Nunca aplique em porcelanato, mármore, granito polido ou cerâmica esmaltada, pois queima o brilho; não misture com água sanitária nem deixe secar ao sol sobre a pedra.",
+    "produto_principal": "p21",
     "tags_produtos": ["limpa-pedra", "escova-furadeira", "coringa"]
   }
 ]
