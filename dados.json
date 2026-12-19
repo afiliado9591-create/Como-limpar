@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sofa-urina-pet",
+    "titulo": "Como tirar xixi e cheiro de pet do sofá",
+    "superficie": "Sofá / Estofado de tecido",
+    "sujeira": "Urina de cachorro ou gato",
+    "palavras_chave": ["xixi", "urina", "cachorro", "gato", "pet", "sofa", "estofado", "cheiro", "odor"],
+    "resposta_voz": "Primeiro absorva o excesso com papel toalha pressionando sem esfregar. Em seguida, aplique um eliminador enzimático próprio para pets e deixe agir pelo tempo do rótulo para quebrar as moléculas do odor.",
+    "nao_fazer": "Não use água sanitária nem produtos com amônia, pois fixam o cheiro e podem manchar o tecido.",
+    "tags_produtos": ["eliminador-enzimatico", "microfibra", "extratora"]
+  },
+  {
+    "id": "teto-banheiro-mofo",
+    "titulo": "Como tirar mofo do teto do banheiro",
+    "superficie": "Teto pintado / Alvenaria",
+    "sujeira": "Mofo e bolor",
+    "palavras_chave": ["mofo", "bolor", "teto", "banheiro", "parede", "preto", "fungo"],
+    "resposta_voz": "Ventile bem o banheiro e use luvas e máscara. Aplique um produto antimofo adequado, aguarde agir, remova com pano úmido e espere secar completamente antes de aplicar tinta antimofo fosca se o problema voltar.",
+    "nao_fazer": "Nunca misture água sanitária com vinagre, amônia ou desinfetante ácido, pois gera gases tóxicos.",
+    "tags_produtos": ["antimofo", "tinta-antimofo", "microfibra"]
+  },
+  {
+    "id": "forno-gordura",
+    "titulo": "Como tirar gordura incrustada do forno e fogão",
+    "superficie": "Forno / Fogão / Coifa",
+    "sujeira": "Gordura pesada queimada",
+    "palavras_chave": ["gordura", "incrustada", "forno", "fogao", "coifa", "queimada", "crosta"],
+    "resposta_voz": "Aplique um desengordurante alcalino específico para limpeza pesada sobre a superfície fria ou morna, deixe agir de 5 a 10 minutos para amolecer a crosta e esfregue com escova macia antes de remover com pano úmido.",
+    "nao_fazer": "Não use palha de aço nem lâminas em inox escovado ou vidro temperado para não riscar.",
+    "tags_produtos": ["desengordurante", "escova-furadeira", "microfibra"]
+  },
+  {
+    "id": "sofa-vinho",
+    "titulo": "Como tirar mancha de vinho do sofá",
+    "superficie": "Sofá / Estofado / Tapete",
+    "sujeira": "Mancha de vinho tinto",
+    "palavras_chave": ["vinho", "mancha", "sofa", "tapete", "estofado", "tinto", "derramou"],
+    "resposta_voz": "Aja rápido: pressione papel toalha seco para absorver o máximo possível sem espalhar. Depois aplique um limpador de estofados neutro ou tira-manchas específico para tecidos e retire com pano limpo levemente úmido.",
+    "nao_fazer": "Não esfregue com força nem use água quente, pois o calor fixa o pigmento do vinho na fibra.",
+    "tags_produtos": ["limpa-estofados", "microfibra", "extratora"]
+  },
+  {
+    "id": "porcelanato-ferrugem",
+    "titulo": "Como tirar mancha de ferrugem do porcelanato",
+    "superficie": "Porcelanato / Piso cerâmico",
+    "sujeira": "Ferrugem",
+    "palavras_chave": ["ferrugem", "porcelanato", "piso", "ceramica", "mancha", "oxido"],
+    "resposta_voz": "Aplique um removedor de ferrugem próprio para porcelanato apenas sobre a mancha, deixe agir conforme o fabricante sem deixar secar e enxágue com bastante água e detergente neutro.",
+    "nao_fazer": "Não use ácido muriático nem limpa-pedra comum em porcelanato polido ou acetinado, pois queima o esmalte.",
+    "tags_produtos": ["removedor-ferrugem", "microfibra", "coringa"]
+  }
+]
