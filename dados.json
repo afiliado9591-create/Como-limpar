@@ -306,5 +306,27 @@
     "nao_fazer": "Não encharque o assoalho sem ventilação nem use detergente comum em excesso, que deixa espuma difícil de tirar e causa cheiro de mofo.",
     "tags_produtos": ["carpete-carro"],
     "produto_principal": "prot-carp-20-5l-protelim"
+  },
+  {
+    "id": "limpar-dar-brilho-marmores-granitos",
+    "titulo": "Como limpar e dar brilho em mármores e granitos",
+    "superficie": "Mármore e granito",
+    "sujeira": "Opacidade, manchas leves e perda de brilho",
+    "palavras_chave": ["marmore", "granito", "bancada", "pia granito", "brilho marmore", "revitalizar granito", "pedra polida"],
+    "resposta_voz": "Para limpar e devolver o brilho em mármores e granitos, remova a poeira com pano macio, aplique um limpador revitalizador próprio para pedras polidas seguindo a cor da pedra e lustre com pano de microfibra limpo e seco.",
+    "nao_fazer": "Não use vinagre, limão, água sanitária, limpa-pedra ácido ou esponja abrasiva, pois corroem o polimento natural e deixam o mármore ou granito fosco.",
+    "tags_produtos": ["marmore-granito"],
+    "produto_principal": "limpa-revitaliza-granito-marmores-black-to-black"
+  },
+  {
+    "id": "limpar-forro-pvc",
+    "titulo": "Como limpar forro PVC",
+    "superficie": "Forro e painel de PVC",
+    "sujeira": "Poeira, gordura leve, amarelado e marcas",
+    "palavras_chave": ["forro pvc", "pvc", "teto pvc", "limpar pvc", "plastico pvc", "forro"],
+    "resposta_voz": "Para limpar forro PVC, tire primeiro o pó solto com espanador ou pano seco, aplique uma solução limpadora própria para PVC com pano macio ou esponja não abrasiva e finalize secando com microfibra.",
+    "nao_fazer": "Não use solventes fortes como thinner, acetona, palha de aço ou água muito quente, que podem manchar, riscar ou deformar as lâminas de PVC.",
+    "tags_produtos": ["forro-pvc"],
+    "produto_principal": "solucao-limpadora-pvc-1000ml-tigre"
   }
  ]
