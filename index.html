@@ -29,7 +29,7 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 96px;
     }
     header {
       text-align: center;
@@ -56,6 +56,7 @@
     }
     .search-box input {
       flex: 1;
+      min-width: 0;
       border: none;
       outline: none;
       font-size: 1rem;
@@ -125,6 +126,7 @@
     }
     .voice-controls {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin: 12px 0;
     }
@@ -141,7 +143,18 @@
       padding: 12px 14px;
       border-radius: 8px;
       margin-top: 12px;
+      margin-bottom: 12px;
       font-size: 0.92rem;
+    }
+    .banner-inline {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      font-weight: 600;
     }
     .products-grid {
       display: grid;
@@ -157,6 +170,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+    .product-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
     }
     .product-card h3 {
       margin: 0 0 6px;
@@ -185,6 +205,36 @@
       font-size: 0.88rem;
     }
     .btn-ml:hover { filter: brightness(0.95); }
+    .floating-cta {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 696px;
+      margin: 0 auto;
+      background: #111827;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 50;
+    }
+    .floating-cta.show { display: flex; }
+    .floating-cta small { display: block; color: #d1d5db; font-size: 0.76rem; }
+    .floating-cta a {
+      background: var(--ml);
+      color: var(--ml-text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
     .disclosure {
       margin-top: 28px;
       font-size: 0.78rem;
@@ -219,6 +269,14 @@
       Aviso: como afiliado do Mercado Livre, podemos receber comissão pelas compras realizadas através dos links.
       Os preços e a disponibilidade podem mudar sem aviso prévio.
     </p>
+
+    <div id="floatingCta" class="floating-cta">
+      <div>
+        <small id="floatingLabel">Produto indicado para este problema</small>
+        <strong id="floatingTitle"></strong>
+      </div>
+      <a id="floatingLink" href="#" target="_blank" rel="noopener noreferrer nofollow">Ver produto aqui</a>
+    </div>
   </div>
 
   <script>
@@ -290,6 +348,18 @@
       });
     }
 
+    function atualizarFlutuante(label, produto) {
+      const bar = document.getElementById("floatingCta");
+      if (!produto) {
+        bar.classList.remove("show");
+        return;
+      }
+      document.getElementById("floatingLabel").textContent = label;
+      document.getElementById("floatingTitle").textContent = produto.nome;
+      document.getElementById("floatingLink").href = produto.link_afiliado;
+      bar.classList.add("show");
+    }
+
     function buscar(pergunta) {
       const tokens = extrairTokens(pergunta);
       const qNorm = normalizar(pergunta);
@@ -328,9 +398,16 @@
 
     function renderResultado(item, autoFalar) {
       const area = document.getElementById("resultArea");
-      const prods = catalogoProdutos.filter(p =>
-        (item.tags_produtos || []).some(tag => (p.tags || []).includes(tag))
-      ).slice(0, 4);
+      const tagsProblema = item.tags_produtos || [];
+
+      const prods = catalogoProdutos
+        .filter(p => tagsProblema.some(tag => (p.tags || []).includes(tag)))
+        .sort((a, b) => {
+          const aCoringa = (a.tags || []).includes("coringa") && !tagsProblema.includes("coringa") ? 1 : 0;
+          const bCoringa = (b.tags || []).includes("coringa") && !tagsProblema.includes("coringa") ? 1 : 0;
+          return aCoringa - bCoringa;
+        })
+        .slice(0, 4);
 
       const textoVoz = `${item.titulo}. ${item.resposta_voz} Atenção: ${item.nao_fazer}`;
 
@@ -350,10 +427,12 @@
         ${prods.length ? `
           <div class="card">
             <h2>Produtos recomendados no Mercado Livre</h2>
+            <div class="banner-inline">Esse é o produto para limpar e resolver este problema:</div>
             <div class="products-grid">
               ${prods.map(p => `
                 <div class="product-card">
                   <div>
+                    ${p.imagem_url ? `<img src="${p.imagem_url}" alt="${p.nome}" loading="lazy">` : ""}
                     <h3>${p.nome}</h3>
                     <p>${p.descricao}</p>
                   </div>
@@ -370,6 +449,7 @@
         ` : ""}
       `;
 
+      atualizarFlutuante(`Para: ${item.superficie}`, prods[0] || null);
       document.getElementById("btnOuvir").onclick = () => falar(textoVoz);
       document.getElementById("btnParar").onclick = pararVoz;
       if (autoFalar) falar(textoVoz);
@@ -390,10 +470,12 @@
         </div>
         <div class="card">
           <h2>Itens coringa mais usados</h2>
+          <div class="banner-inline">Esse é o produto para limpar e resolver este problema:</div>
           <div class="products-grid">
             ${coringas.map(p => `
               <div class="product-card">
                 <div>
+                  ${p.imagem_url ? `<img src="${p.imagem_url}" alt="${p.nome}" loading="lazy">` : ""}
                   <h3>${p.nome}</h3>
                   <p>${p.descricao}</p>
                 </div>
@@ -408,6 +490,7 @@
           </div>
         </div>
       `;
+      atualizarFlutuante("Item coringa recomendado", coringas[0] || null);
       falar(msg);
     }
 
@@ -418,20 +501,75 @@
 
     const micBtn = document.getElementById("micBtn");
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      const rec = new SpeechRecognition();
-      rec.lang = "pt-BR";
-      rec.interimResults = false;
-      micBtn.addEventListener("click", () => {
+    let rec = null;
+    let ouvindo = false;
+
+    function mostrarAvisoMic(msg) {
+      const area = document.getElementById("resultArea");
+      area.insertAdjacentHTML(
+        "afterbegin",
+        `<div class="alert-box"><strong>Microfone:</strong> ${msg}</div>`
+      );
+    }
+
+    async function iniciarVoz() {
+      if (!rec || ouvindo) return;
+
+      if (navigator.permissions && navigator.permissions.query) {
+        try {
+          const status = await navigator.permissions.query({ name: "microphone" });
+          if (status.state === "denied") {
+            mostrarAvisoMic(
+              "Permissão bloqueada no navegador. Toque no ícone ao lado do endereço → Permissões → Microfone → Permitir."
+            );
+            return;
+          }
+        } catch (_) {}
+      }
+
+      try {
+        ouvindo = true;
         micBtn.classList.add("listening");
         rec.start();
-      });
-      rec.onresult = e => {
+      } catch (err) {
+        ouvindo = false;
+        micBtn.classList.remove("listening");
+        mostrarAvisoMic("Não foi possível iniciar agora. Feche abas/bolhas na tela e tente de novo.");
+      }
+    }
+
+    if (SpeechRecognition) {
+      rec = new SpeechRecognition();
+      rec.lang = "pt-BR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      micBtn.addEventListener("click", iniciarVoz);
+
+      rec.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
         document.getElementById("queryInput").value = transcript;
         buscar(transcript);
       };
-      rec.onend = () => micBtn.classList.remove("listening");
+
+      rec.onerror = (e) => {
+        ouvindo = false;
+        micBtn.classList.remove("listening");
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+          mostrarAvisoMic(
+            "O Android bloqueou o pedido de microfone (geralmente por sobreposição na tela ou permissão negada)."
+          );
+        } else if (e.error === "audio-capture") {
+          mostrarAvisoMic("Nenhum microfone disponível ou outro app está usando o áudio.");
+        } else if (e.error !== "aborted") {
+          mostrarAvisoMic(`Falha ao ouvir (${e.error}). Tente digitar ou usar o ditado do teclado.`);
+        }
+      };
+
+      rec.onend = () => {
+        ouvindo = false;
+        micBtn.classList.remove("listening");
+      };
     } else {
       micBtn.style.display = "none";
     }
