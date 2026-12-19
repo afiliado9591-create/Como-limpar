@@ -4,55 +4,152 @@
     "nome": "Eliminador Enzimático de Odor e Urina Pet",
     "descricao": "Quebra as moléculas da urina e elimina o cheiro sem mascarar.",
     "faixa_preco": "R$ 30 a R$ 70",
+    "imagem_url": "",
     "tags": ["eliminador-enzimatico"],
-    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+    "link_afiliado": "https://meli.la/2oyc2UD"
   },
   {
     "id": "p2",
     "nome": "Tinta Acrílica Fosca Antimofo Coral Renova",
     "descricao": "Indicada para pintar tetos e paredes de banheiro sujeitos a bolor.",
     "faixa_preco": "R$ 80 a R$ 150",
-    "tags": ["tinta-antimofo", "antimofo"],
-    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+    "imagem_url": "",
+    "tags": ["tinta-antimofo"],
+    "link_afiliado": "https://meli.la/1uhgpfC"
   },
   {
     "id": "p3",
     "nome": "Desengordurante Pesado para Forno e Coifa",
     "descricao": "Dissolve gordura carbonizada sem precisar de esforço excessivo.",
     "faixa_preco": "R$ 25 a R$ 60",
+    "imagem_url": "",
     "tags": ["desengordurante"],
-    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+    "link_afiliado": "https://meli.la/2zwbBaW"
   },
   {
     "id": "p4",
     "nome": "Kit Escovas para Furadeira (Limpeza Pesada)",
     "descricao": "Facilita a limpeza de rejuntes, forno, box e estofados.",
     "faixa_preco": "R$ 35 a R$ 75",
+    "imagem_url": "",
     "tags": ["escova-furadeira", "coringa"],
-    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+    "link_afiliado": "https://meli.la/1XvVaie"
   },
   {
     "id": "p5",
     "nome": "Kit Panos de Microfibra (alta absorção)",
     "descricao": "Não risca superfícies e absorve líquidos com rapidez.",
     "faixa_preco": "R$ 20 a R$ 45",
+    "imagem_url": "",
     "tags": ["microfibra", "coringa"],
-    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+    "link_afiliado": "https://meli.la/2iMoLZV"
   },
   {
     "id": "p6",
     "nome": "Extratora Portátil de Estofados",
     "descricao": "Lava e suga água suja de sofás, colchões e bancos de carro.",
     "faixa_preco": "R$ 450 a R$ 850",
+    "imagem_url": "",
     "tags": ["extratora", "limpa-estofados"],
-    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+    "link_afiliado": "https://meli.la/1Wx9WUS"
   },
   {
     "id": "p7",
     "nome": "Removedor de Ferrugem para Porcelanato",
     "descricao": "Fórmula segura para tirar marcas de metal sem queimar o piso.",
     "faixa_preco": "R$ 30 a R$ 65",
+    "imagem_url": "",
     "tags": ["removedor-ferrugem"],
+    "link_afiliado": "https://meli.la/1M9YjGi"
+  },
+  {
+    "id": "p8",
+    "nome": "Limpador e Protetor para Inox (Spray ou Gel)",
+    "descricao": "Remove marcas de dedo e ajuda a evitar novas manchas em geladeiras e coifas.",
+    "faixa_preco": "R$ 25 a R$ 65",
+    "imagem_url": "",
+    "tags": ["limpa-inox"],
     "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p9",
+    "nome": "Limpa-Vidros e Desincrustante para Box",
+    "descricao": "Ajuda a soltar resíduos de sabão, gordura leve e marcas d'água sem embaçar.",
+    "faixa_preco": "R$ 20 a R$ 55",
+    "imagem_url": "",
+    "tags": ["limpa-vidros"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p10",
+    "nome": "Desincrustante Ácido para Louças e Rejuntes",
+    "descricao": "Indicado para crostas minerais difíceis em áreas permitidas pelo fabricante.",
+    "faixa_preco": "R$ 22 a R$ 60",
+    "imagem_url": "",
+    "tags": ["desincrustante-acido"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p11",
+    "nome": "Kit Limpa-Telas sem Álcool (Notebook e TV)",
+    "descricao": "Fórmula suave para telas sensíveis, acompanhada de pincel ou flanela macia.",
+    "faixa_preco": "R$ 20 a R$ 50",
+    "imagem_url": "",
+    "tags": ["limpa-telas"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p12",
+    "nome": "Limpador e Hidratante para Couro",
+    "descricao": "Conserva estofados, bancos e acessórios de couro evitando ressecamento.",
+    "faixa_preco": "R$ 35 a R$ 90",
+    "imagem_url": "",
+    "tags": ["limpa-couro"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p13",
+    "nome": "Removedor de Chiclete, Adesivos e Resíduos",
+    "descricao": "Facilita soltar gomas, colas e marcas pegajosas com menor esforço mecânico.",
+    "faixa_preco": "R$ 25 a R$ 70",
+    "imagem_url": "",
+    "tags": ["removedor-chiclete"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p14",
+    "nome": "Removedor de Gordura a Frio (Cozinha e Garagem)",
+    "descricao": "Age em óleos e respingos sem exigir aquecimento prévio da superfície.",
+    "faixa_preco": "R$ 28 a R$ 75",
+    "imagem_url": "",
+    "tags": ["tira-gordura-frio"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p15",
+    "nome": "Bicarbonato de Sódio para Limpeza Doméstica",
+    "descricao": "Abrasivo suave e neutralizador de odores para panelas, pias e cantos.",
+    "faixa_preco": "R$ 15 a R$ 40",
+    "imagem_url": "",
+    "tags": ["bicarbonato-neutro", "coringa"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p16",
+    "nome": "Kit Escovas de Detalhes e Pincéis (Cerdas Variadas)",
+    "descricao": "Ideal para frestas de teclado, saídas de ar, tênis, frisos e cantos estreitos.",
+    "faixa_preco": "R$ 20 a R$ 55",
+    "imagem_url": "",
+    "tags": ["escova-detalhes", "coringa"],
+    "link_afiliado": "https://mercadolivre.com/sec/SEU_LINK_AQUI"
+  },
+  {
+    "id": "p17",
+    "nome": "Removedor de Mofo Pró",
+    "descricao": "Ajuda a remover manchas escuras de mofo e bolor antes da limpeza ou pintura.",
+    "faixa_preco": "R$ 25 a R$ 65",
+    "imagem_url": "",
+    "tags": ["antimofo"],
+    "link_afiliado": "https://meli.la/1fb5SQX"
   }
 ]
