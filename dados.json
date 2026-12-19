@@ -208,5 +208,15 @@
     "resposta_voz": "Tire o pó seco primeiro com pano de microfibra ou vassoura macia. Em seguida, aplique um limpador próprio para madeira, laminado ou MDF com pano levemente umedecido e finalize com pano seco.",
     "nao_fazer": "Não encharque madeira nem MDF com água ou balde direto, pois estufa e mancha; evite solventes fortes, cloro ou esponja abrasiva.",
     "tags_produtos": ["limpa-madeira-laminado", "limpa-mdf", "microfibra"]
+  },
+  {
+    "id": "pedra-sujeira-pesada",
+    "titulo": "Como limpar pedra com sujeira pesada",
+    "superficie": "Pedra rústica / Miracema / São Tomé / Ardósia / Calçada",
+    "sujeira": "Sujeira pesada, encardido, limo e barro incrustado",
+    "palavras_chave": ["pedra", "pedras", "miracema", "sao tome", "ardosia", "calcada", "quintal", "sujeira", "pesada", "encardido", "limo", "limpa pedra"],
+    "resposta_voz": "Use luvas de borracha e calçado fechado, molhe a pedra antes para abrir os poros, dilua o Limpa Pedra Original Cris Água em balde plástico conforme a sujeira no rótulo, espalhe sem deixar secar, esfregue com vassoura de cerdas duras por alguns minutos e enxágue com bastante água até sair toda a espuma.",
+    "nao_fazer": "Nunca aplique em porcelanato, mármore, granito polido ou cerâmica esmaltada, pois queima o brilho; não misture com água sanitária nem deixe secar ao sol sobre a pedra.",
+    "tags_produtos": ["limpa-pedra", "escova-furadeira", "coringa"]
   }
 ]
