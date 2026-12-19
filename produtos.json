@@ -187,5 +187,122 @@
     "imagem_url": "",
     "tags": ["limpa-pedra"],
     "link_afiliado": "https://meli.la/1HUR8c5"
+  },
+  {
+    "id": "limpador-aco-inox-quimatic-500ml",
+    "nome": "Limpador Aço Inox Desoxidante Limpa Inox Quimatic 500 Ml",
+    "descricao": "Remove oxidação leve, manchas e marcas de dedo em superfícies de aço inox.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["inox"],
+    "link_afiliado": "https://meli.la/1hoMi7J"
+  },
+  {
+    "id": "kit-4-limpador-brilha-inox-300ml",
+    "nome": "Kit 4 Poderoso Limpador E Brilha Inox 300ml Grátis Pano",
+    "descricao": "Kit econômico para limpeza e brilho contínuo em peças de inox com pano.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["inox"],
+    "link_afiliado": "https://meli.la/1mEk1jw"
+  },
+  {
+    "id": "limpador-janela-esquadria-aluminio-brilho",
+    "nome": "Limpador Janela Esquadria Aluminio Natural Anodizado+ Brilho",
+    "descricao": "Limpa e devolve brilho a janelas e esquadrias de alumínio natural e anodizado.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["aluminio"],
+    "link_afiliado": "https://meli.la/1ES5CbT"
+  },
+  {
+    "id": "limpador-aluminio-500ml-quimatic-tapmatic",
+    "nome": "Limpador De Alumínio 500 Ml Quimatic Tapmatic - 19688",
+    "descricao": "Indicado para limpeza técnica e remoção de encardido em peças de alumínio.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["aluminio"],
+    "link_afiliado": "https://meli.la/16V8PyT"
+  },
+  {
+    "id": "kit-limpeza-hidratacao-couro-vonixx-500ml",
+    "nome": "Kit De Limpeza E Hidratação De Couro Vonixx Automotivo 500ml",
+    "descricao": "Conjunto para limpar e hidratar bancos e superfícies de couro evitando ressecamento.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["couro"],
+    "link_afiliado": "https://meli.la/2zrLPnf"
+  },
+  {
+    "id": "limpeza-couro-sinteticos-jr-spray-140ml",
+    "nome": "Produto Para Limpeza De Couro E Sintéticos Jr Spray 140ml Transparente",
+    "descricao": "Limpeza prática em spray para couro e materiais sintéticos do dia a dia.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["couro"],
+    "link_afiliado": "https://meli.la/1SH7NJr"
+  },
+  {
+    "id": "removedor-ferrugem-piso-ceramica-500ml",
+    "nome": "Removedor De Ferrugem Piso E Cerâmica 500ml",
+    "descricao": "Formulado para soltar manchas de ferrugem em pisos esmaltados e cerâmicas.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["ferrugem-piso"],
+    "link_afiliado": "https://meli.la/2pyin1z"
+  },
+  {
+    "id": "tira-ferrugem-liquido-pedras-taf-500ml",
+    "nome": "Tira Ferrugem Líquido Para Pedras Taf Restaurador 500ml",
+    "descricao": "Restaurador líquido para remoção de ferrugem em pedras e revestimentos compatíveis.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["ferrugem-piso"],
+    "link_afiliado": "https://meli.la/1PBYc7R"
+  },
+  {
+    "id": "desencravante-fechaduras-300ml-spray",
+    "nome": "Desencravante Fechaduras 300ml / 180g Spray",
+    "descricao": "Ajuda a destravar e soltar fechaduras emperradas por sujeira ou oxidação.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["fechaduras"],
+    "link_afiliado": "https://meli.la/2cGzMMq"
+  },
+  {
+    "id": "grafite-spray-po-lubrificante-fechadura",
+    "nome": "02 Grafite Spray Em Pó Lubrificante A Seco Cadeado Fechadura",
+    "descricao": "Lubrificação seca em pó para cilindros de fechaduras e cadeados sem acumular óleo.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["fechaduras"],
+    "link_afiliado": "https://meli.la/2uaerif"
+  },
+  {
+    "id": "prot-carp-20-5l-protelim",
+    "nome": "Prot Carp 20 5l (limpa Estofados E Carpetes) - Protelim",
+    "descricao": "Galão de alto rendimento para limpeza de carpetes e estofados automotivos.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["carpete-carro"],
+    "link_afiliado": "https://meli.la/1VkP2VS"
+  },
+  {
+    "id": "limpa-carpetes-estofados-automotivos",
+    "nome": "Limpa Carpetes Estofados Tecidos Tetos Bancos Automotivos",
+    "descricao": "Limpador para remoção de encardido em carpetes, bancos e forrações internas.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["carpete-carro"],
+    "link_afiliado": "https://meli.la/2KeLHu2"
+  },
+  {
+    "id": "kit-lavagem-tapete-interno-automotivo",
+    "nome": "Kit Para Lavagem De Tapete Interno Profissional Automotivo",
+    "descricao": "Kit voltado para higienização mais completa de carpetes e acabamentos internos.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["carpete-carro"],
+    "link_afiliado": "https://meli.la/1zNkTv2"
   }
 ]
