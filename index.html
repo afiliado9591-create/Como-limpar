@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resolve Limpeza — Guia Rápido com Voz</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ml: #ffe600;
+      --ml-text: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      padding: 10px 8px;
+      background: transparent;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 0 18px;
+      font-size: 0.95rem;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-mic {
+      background: #e5e7eb;
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 1.1rem;
+    }
+    .btn-mic.listening {
+      background: #ef4444;
+      color: #fff;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      background: #e6f4f1;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #cce9e3;
+    }
+    .chip:hover { background: #cce9e3; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #e6f4f1;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .voice-controls {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .btn-voice {
+      background: #f3f4f6;
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    .alert-box {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+    .product-card p {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .product-price {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .btn-ml {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--ml);
+      color: var(--ml-text);
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .btn-ml:hover { filter: brightness(0.95); }
+    .disclosure {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Resolve Limpeza</h1>
+      <p>Pergunte como limpar qualquer coisa — ouça a solução e veja os produtos certos.</p>
+    </header>
+
+    <form id="searchForm" class="search-box">
+      <input
+        id="queryInput"
+        type="text"
+        placeholder="Ex.: xixi de cachorro no sofá, mofo no teto..."
+        autocomplete="off"
+      />
+      <button type="button" id="micBtn" class="btn-mic" title="Falar">🎤</button>
+      <button type="submit" class="btn-primary">Buscar</button>
+    </form>
+
+    <div class="chips" id="quickChips"></div>
+
+    <main id="resultArea"></main>
+
+    <p class="disclosure">
+      Aviso: como afiliado do Mercado Livre, podemos receber comissão pelas compras realizadas através dos links.
+      Os preços e a disponibilidade podem mudar sem aviso prévio.
+    </p>
+  </div>
+
+  <script>
+    let baseDados = [];
+    let catalogoProdutos = [];
+    const stopwords = new Set([
+      "como","tirar","limpar","remover","fazer","para","com","sem","por",
+      "uma","uns","umas","que","qual","quais","onde","sobre","esta","esse",
+      "essa","isso","meu","minha","dos","das","nos","nas","no","na","de",
+      "do","da","em","e","a","o","os","as","um"
+    ]);
+
+    function normalizar(texto) {
+      return (texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function extrairTokens(texto) {
+      return normalizar(texto)
+        .split(" ")
+        .filter(t => t.length > 1 && !stopwords.has(t));
+    }
+
+    function falar(texto) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(texto);
+      utter.lang = "pt-BR";
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function pararVoz() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    async function carregarBases() {
+      const [rDados, rProd] = await Promise.all([
+        fetch("./dados.json"),
+        fetch("./produtos.json")
+      ]);
+      baseDados = await rDados.json();
+      catalogoProdutos = await rProd.json();
+      renderChips();
+    }
+
+    function renderChips() {
+      const exemplos = [
+        "Xixi de cachorro no sofá",
+        "Mofo no teto do banheiro",
+        "Gordura incrustada no forno",
+        "Mancha de vinho no estofado",
+        "Ferrugem no porcelanato"
+      ];
+      const container = document.getElementById("quickChips");
+      container.innerHTML = exemplos
+        .map(ex => `<span class="chip" data-q="${ex}">${ex}</span>`)
+        .join("");
+      container.querySelectorAll(".chip").forEach(el => {
+        el.addEventListener("click", () => {
+          document.getElementById("queryInput").value = el.dataset.q;
+          buscar(el.dataset.q);
+        });
+      });
+    }
+
+    function buscar(pergunta) {
+      const tokens = extrairTokens(pergunta);
+      const qNorm = normalizar(pergunta);
+      if (!tokens.length) return;
+
+      let melhorItem = null;
+      let maiorPonto = 0;
+
+      for (const item of baseDados) {
+        let pontos = 0;
+        const tituloNorm = normalizar(item.titulo);
+        const supNorm = normalizar(item.superficie);
+        const sujNorm = normalizar(item.sujeira);
+        const palavras = (item.palavras_chave || []).map(normalizar);
+
+        for (const t of tokens) {
+          if (tituloNorm.includes(t)) pontos += 3;
+          if (supNorm.includes(t)) pontos += 3;
+          if (sujNorm.includes(t)) pontos += 4;
+          if (palavras.some(p => p.includes(t) || t.includes(p))) pontos += 2;
+        }
+        if (qNorm && tituloNorm.includes(qNorm)) pontos += 5;
+
+        if (pontos > maiorPonto) {
+          maiorPonto = pontos;
+          melhorItem = item;
+        }
+      }
+
+      if (melhorItem && maiorPonto >= 2) {
+        renderResultado(melhorItem, true);
+      } else {
+        renderFallback(pergunta);
+      }
+    }
+
+    function renderResultado(item, autoFalar) {
+      const area = document.getElementById("resultArea");
+      const prods = catalogoProdutos.filter(p =>
+        (item.tags_produtos || []).some(tag => (p.tags || []).includes(tag))
+      ).slice(0, 4);
+
+      const textoVoz = `${item.titulo}. ${item.resposta_voz} Atenção: ${item.nao_fazer}`;
+
+      area.innerHTML = `
+        <div class="card">
+          <span class="badge">${item.superficie} • ${item.sujeira}</span>
+          <h2>${item.titulo}</h2>
+          <p>${item.resposta_voz}</p>
+          <div class="voice-controls">
+            <button type="button" class="btn-voice" id="btnOuvir">🔊 Ouvir novamente</button>
+            <button type="button" class="btn-voice" id="btnParar">⏹ Parar voz</button>
+          </div>
+          <div class="alert-box">
+            <strong>O que NÃO fazer:</strong> ${item.nao_fazer}
+          </div>
+        </div>
+        ${prods.length ? `
+          <div class="card">
+            <h2>Produtos recomendados no Mercado Livre</h2>
+            <div class="products-grid">
+              ${prods.map(p => `
+                <div class="product-card">
+                  <div>
+                    <h3>${p.nome}</h3>
+                    <p>${p.descricao}</p>
+                  </div>
+                  <div>
+                    <div class="product-price">${p.faixa_preco}</div>
+                    <a class="btn-ml" href="${p.link_afiliado}" target="_blank" rel="noopener noreferrer nofollow">
+                      Ver no Mercado Livre
+                    </a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+
+      document.getElementById("btnOuvir").onclick = () => falar(textoVoz);
+      document.getElementById("btnParar").onclick = pararVoz;
+      if (autoFalar) falar(textoVoz);
+    }
+
+    function renderFallback(pergunta) {
+      const area = document.getElementById("resultArea");
+      const coringas = catalogoProdutos.filter(p => (p.tags || []).includes("coringa")).slice(0, 4);
+      const msg = "Ainda não tenho um guia exato para essa busca. Use detergente neutro, faça um teste em uma área escondida e nunca misture água sanitária com vinagre ou amônia.";
+      area.innerHTML = `
+        <div class="card">
+          <span class="badge">Orientação segura geral</span>
+          <h2>Não encontrei um caso exato para "${pergunta}"</h2>
+          <p>${msg}</p>
+          <div class="alert-box">
+            <strong>Regra de ouro:</strong> Nunca misture cloro/água sanitária com amônia, vinagre ou limpadores ácidos.
+          </div>
+        </div>
+        <div class="card">
+          <h2>Itens coringa mais usados</h2>
+          <div class="products-grid">
+            ${coringas.map(p => `
+              <div class="product-card">
+                <div>
+                  <h3>${p.nome}</h3>
+                  <p>${p.descricao}</p>
+                </div>
+                <div>
+                  <div class="product-price">${p.faixa_preco}</div>
+                  <a class="btn-ml" href="${p.link_afiliado}" target="_blank" rel="noopener noreferrer nofollow">
+                    Ver no Mercado Livre
+                  </a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      falar(msg);
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      buscar(document.getElementById("queryInput").value);
+    });
+
+    const micBtn = document.getElementById("micBtn");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const rec = new SpeechRecognition();
+      rec.lang = "pt-BR";
+      rec.interimResults = false;
+      micBtn.addEventListener("click", () => {
+        micBtn.classList.add("listening");
+        rec.start();
+      });
+      rec.onresult = e => {
+        const transcript = e.results[0][0].transcript;
+        document.getElementById("queryInput").value = transcript;
+        buscar(transcript);
+      };
+      rec.onend = () => micBtn.classList.remove("listening");
+    } else {
+      micBtn.style.display = "none";
+    }
+
+    carregarBases();
+  </script>
+</body>
+</html>
