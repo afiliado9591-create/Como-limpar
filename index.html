@@ -158,6 +158,16 @@
       margin-bottom: 12px;
       font-size: 0.92rem;
     }
+    .alert-box.clickable {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .alert-box.clickable:hover {
+      filter: brightness(0.98);
+    }
     .banner-inline {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -182,6 +192,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+    .product-card.principal {
+      border: 2px solid var(--primary);
+      background: #f0fdfa;
+    }
+    .principal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
     .product-card img {
       width: 100%;
@@ -253,6 +277,63 @@
       color: var(--muted);
       text-align: center;
     }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+      text-align: left;
+    }
+    .modal-arrow {
+      display: inline-block;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+    .modal-box p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .modal-steps {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
@@ -284,10 +365,29 @@
 
     <div id="floatingCta" class="floating-cta">
       <div>
-        <small id="floatingLabel">Produto indicado para este problema</small>
+        <small id="floatingLabel">Produto principal indicado</small>
         <strong id="floatingTitle"></strong>
       </div>
       <a id="floatingLink" href="#" target="_blank" rel="noopener noreferrer nofollow">Ver produto aqui</a>
+    </div>
+  </div>
+
+  <div id="micModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="micModalTitle">
+    <div class="modal-box">
+      <div class="modal-arrow">⬆️ Desbloqueie o microfone em cima</div>
+      <h3 id="micModalTitle">O microfone está bloqueado no navegador</h3>
+      <p id="micModalDesc">
+        Para falar sua dúvida, toque no ícone ao lado do endereço lá em cima e ative o microfone.
+      </p>
+      <ol class="modal-steps">
+        <li>Toque no cadeado ou ícone de ajustes na barra superior.</li>
+        <li>Abra <strong>Permissões</strong> → <strong>Microfone</strong>.</li>
+        <li>Marque <strong>Permitir</strong> e volte para tocar em 🎤.</li>
+      </ol>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeMicModal">Fechar</button>
+        <button type="button" class="btn-primary" id="retryMicModal">Tentar de novo</button>
+      </div>
     </div>
   </div>
 
@@ -426,6 +526,7 @@
 
     function renderChips() {
       const exemplos = [
+        "Como limpar pedra",
         "Xixi de cachorro no sofá",
         "Mofo no teto do banheiro",
         "Gordura incrustada no forno",
@@ -495,16 +596,21 @@
     function renderResultado(item, autoFalar) {
       const area = document.getElementById("resultArea");
       const tagsProblema = item.tags_produtos || [];
+      const idPrincipal = item.produto_principal || "";
 
-      const prods = catalogoProdutos
-        .filter(p => tagsProblema.some(tag => (p.tags || []).includes(tag)))
+      const principal = idPrincipal
+        ? catalogoProdutos.find(p => p.id === idPrincipal)
+        : null;
+
+      const outros = catalogoProdutos
+        .filter(p => (!principal || p.id !== principal.id) && tagsProblema.some(tag => (p.tags || []).includes(tag)))
         .sort((a, b) => {
           const aCoringa = (a.tags || []).includes("coringa") && !tagsProblema.includes("coringa") ? 1 : 0;
           const bCoringa = (b.tags || []).includes("coringa") && !tagsProblema.includes("coringa") ? 1 : 0;
           return aCoringa - bCoringa;
-        })
-        .slice(0, 4);
+        });
 
+      const prods = (principal ? [principal, ...outros] : outros).slice(0, 4);
       const textoVoz = `${item.titulo}. ${item.resposta_voz} Atenção: ${item.nao_fazer}`;
 
       area.innerHTML = `
@@ -523,11 +629,12 @@
         ${prods.length ? `
           <div class="card">
             <h2>Produtos recomendados no Mercado Livre</h2>
-            <div class="banner-inline">Esse é o produto para limpar e resolver este problema:</div>
+            <div class="banner-inline">Esse é o produto principal para resolver este problema:</div>
             <div class="products-grid">
-              ${prods.map(p => `
-                <div class="product-card">
+              ${prods.map((p, idx) => `
+                <div class="product-card ${idx === 0 ? "principal" : ""}">
                   <div>
+                    ${idx === 0 ? `<span class="principal-tag">★ Produto principal</span>` : ""}
                     ${p.imagem_url ? `<img src="${p.imagem_url}" alt="${p.nome}" loading="lazy">` : ""}
                     <h3>${p.nome}</h3>
                     <p>${p.descricao}</p>
@@ -545,7 +652,7 @@
         ` : ""}
       `;
 
-      atualizarFlutuante(`Para: ${item.superficie}`, prods[0] || null);
+      atualizarFlutuante(`Principal para: ${item.superficie}`, prods[0] || null);
       document.getElementById("btnOuvir").onclick = () => falar(textoVoz);
       document.getElementById("btnParar").onclick = pararVoz;
       sincronizarBotaoVoz();
@@ -569,9 +676,10 @@
           <h2>Itens coringa mais usados</h2>
           <div class="banner-inline">Esse é o produto para limpar e resolver este problema:</div>
           <div class="products-grid">
-            ${coringas.map(p => `
-              <div class="product-card">
+            ${coringas.map((p, idx) => `
+              <div class="product-card ${idx === 0 ? "principal" : ""}">
                 <div>
+                  ${idx === 0 ? `<span class="principal-tag">★ Destaque</span>` : ""}
                   ${p.imagem_url ? `<img src="${p.imagem_url}" alt="${p.nome}" loading="lazy">` : ""}
                   <h3>${p.nome}</h3>
                   <p>${p.descricao}</p>
@@ -598,24 +706,66 @@
     });
 
     const micBtn = document.getElementById("micBtn");
+    const micModal = document.getElementById("micModal");
+    const micModalTitle = document.getElementById("micModalTitle");
+    const micModalDesc = document.getElementById("micModalDesc");
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let rec = null;
     let ouvindo = false;
 
-    function mostrarAvisoMic(msg) {
+    function abrirPopupMic(titulo, desc) {
+      micModalTitle.textContent = titulo;
+      micModalDesc.textContent = desc;
+      micModal.classList.add("show");
+    }
+
+    function fecharPopupMic() {
+      micModal.classList.remove("show");
+    }
+
+    document.getElementById("closeMicModal").addEventListener("click", fecharPopupMic);
+    micModal.addEventListener("click", (e) => {
+      if (e.target === micModal) fecharPopupMic();
+    });
+
+    function mostrarAvisoMic(msg, abrirModal) {
       const area = document.getElementById("resultArea");
-      area.innerHTML = `<div class="alert-box"><strong>Microfone:</strong> ${msg}</div>`;
+      area.innerHTML = `
+        <div class="alert-box clickable" id="micAlertBox" role="button" tabindex="0">
+          <div><strong>Microfone bloqueado:</strong> ${msg}</div>
+          <span>⬆️</span>
+        </div>
+      `;
+      const box = document.getElementById("micAlertBox");
+      const openAction = () => abrirPopupMic(
+        "Desbloqueie o microfone em cima",
+        msg
+      );
+      box.addEventListener("click", openAction);
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openAction();
+        }
+      });
+      if (abrirModal) openAction();
     }
 
     async function iniciarVoz() {
-      if (!rec || ouvindo) return;
+      if (!rec) return;
+
+      if (ouvindo) {
+        try { rec.stop(); } catch (_) {}
+        return;
+      }
 
       if (navigator.permissions && navigator.permissions.query) {
         try {
           const status = await navigator.permissions.query({ name: "microphone" });
           if (status.state === "denied") {
             mostrarAvisoMic(
-              "Permissão bloqueada no navegador. Toque no ícone ao lado do endereço → Permissões → Microfone → Permitir."
+              "Toque no ícone ao lado do endereço lá em cima → Permissões → Microfone → Permitir.",
+              true
             );
             return;
           }
@@ -629,9 +779,17 @@
       } catch (err) {
         ouvindo = false;
         micBtn.classList.remove("listening");
-        mostrarAvisoMic("Não foi possível iniciar agora. Feche abas/bolhas na tela e tente de novo.");
+        mostrarAvisoMic(
+          "Não foi possível iniciar agora. Feche bolhas/sobreposições na tela e desbloqueie o microfone em cima.",
+          true
+        );
       }
     }
+
+    document.getElementById("retryMicModal").addEventListener("click", () => {
+      fecharPopupMic();
+      iniciarVoz();
+    });
 
     if (SpeechRecognition) {
       rec = new SpeechRecognition();
@@ -652,12 +810,13 @@
         micBtn.classList.remove("listening");
         if (e.error === "not-allowed" || e.error === "service-not-allowed") {
           mostrarAvisoMic(
-            "O Android bloqueou o pedido de microfone (geralmente por sobreposição na tela ou permissão negada)."
+            "O navegador bloqueou o microfone. Toque no ícone ao lado do endereço em cima e permita o microfone.",
+            true
           );
         } else if (e.error === "audio-capture") {
-          mostrarAvisoMic("Nenhum microfone disponível ou outro app está usando o áudio.");
+          mostrarAvisoMic("Nenhum microfone disponível ou outro app está usando o áudio.", false);
         } else if (e.error !== "aborted") {
-          mostrarAvisoMic(`Falha ao ouvir (${e.error}). Tente digitar ou usar o ditado do teclado.`);
+          mostrarAvisoMic(`Falha ao ouvir (${e.error}). Tente digitar ou usar o ditado do teclado.`, false);
         }
       };
 
