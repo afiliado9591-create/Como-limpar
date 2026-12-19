@@ -178,5 +178,14 @@
     "imagem_url": "",
     "tags": ["limpa-mdf"],
     "link_afiliado": "https://meli.la/2iEm6yo"
+  },
+  {
+    "id": "p21",
+    "nome": "Limpa Pedra Original Cris Água (Limpeza Pesada)",
+    "descricao": "Desincrustante concentrado para pedras rústicas, calçadas, miracema e sujeira pesada.",
+    "faixa_preco": "R$ 25 a R$ 70",
+    "imagem_url": "",
+    "tags": ["limpa-pedra"],
+    "link_afiliado": "https://meli.la/1HUR8c5"
   }
 ]
