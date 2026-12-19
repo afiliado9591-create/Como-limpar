@@ -48,5 +48,165 @@
     "resposta_voz": "Aplique um removedor de ferrugem próprio para porcelanato apenas sobre a mancha, deixe agir conforme o fabricante sem deixar secar e enxágue com bastante água e detergente neutro.",
     "nao_fazer": "Não use ácido muriático nem limpa-pedra comum em porcelanato polido ou acetinado, pois queima o esmalte.",
     "tags_produtos": ["removedor-ferrugem", "microfibra", "coringa"]
+  },
+  {
+    "id": "geladeira-inox-marcas-dedo",
+    "titulo": "Como tirar marcas de dedo e gordura de inox",
+    "superficie": "Inox escovado / Geladeira",
+    "sujeira": "Marcas de dedo e gordura leve",
+    "palavras_chave": ["inox", "geladeira", "marca", "dedo", "mancha", "aco", "escovado"],
+    "resposta_voz": "Passe um pano de microfibra levemente umedecido com limpador específico para inox ou detergente neutro diluído, sempre acompanhando o sentido das fibras. Finalize com outro pano seco.",
+    "nao_fazer": "Não use palha de aço, cloro ou álcool puro em excesso, pois riscam ou mancham o acabamento.",
+    "tags_produtos": ["limpa-inox", "microfibra", "coringa"]
+  },
+  {
+    "id": "box-banheiro-limo-sabao",
+    "titulo": "Como tirar limo e crosta de sabão do box",
+    "superficie": "Vidro temperado / Box de banheiro",
+    "sujeira": "Limo e resíduo de sabonete",
+    "palavras_chave": ["box", "vidro", "limo", "sabao", "banheiro", "incrustado", "esbranquicado"],
+    "resposta_voz": "Aplique um desincrustante próprio para vidro ou solução suave de limpeza de box, deixe agir por alguns minutos e esfregue com esponja macia ou escova giratória. Enxágue bem e puxe com rodo.",
+    "nao_fazer": "Não use lâmina de estilete a seco nem abrasivos que risquem o vidro ou danifiquem a vedação.",
+    "tags_produtos": ["limpa-vidros", "escova-furadeira", "microfibra"]
+  },
+  {
+    "id": "rejunte-piso-escurecido",
+    "titulo": "Como limpar rejunte encardido do piso",
+    "superficie": "Rejunte cimentício / Epóxi",
+    "sujeira": "Encardido e gordura",
+    "palavras_chave": ["rejunte", "piso", "encardido", "escuro", "banheiro", "cozinha", "escova"],
+    "resposta_voz": "Aplique um limpador específico para rejuntes ou detergente neutro com bicarbonato, deixe agir alguns minutos e esfregue com escova de cerdas firmes ou acoplada à furadeira. Enxágue bem.",
+    "nao_fazer": "Não use ácido forte em rejunte colorido ou epóxi sem teste prévio, pois desbota e corrói.",
+    "tags_produtos": ["escova-furadeira", "desincrustante-acido", "microfibra"]
+  },
+  {
+    "id": "colchao-mancha-suor-amarela",
+    "titulo": "Como tirar mancha amarela de suor do colchão",
+    "superficie": "Colchão / Tecido acolchoado",
+    "sujeira": "Suor e manchas amareladas",
+    "palavras_chave": ["colchao", "suor", "amarelo", "mancha", "cama", "odor"],
+    "resposta_voz": "Aspire bem o colchão, aplique uma névoa leve de limpador enzimático ou de estofados com pano úmido e deixe secar com ventilação total antes de forrar de novo.",
+    "nao_fazer": "Não encharque o colchão nem use ferro quente direto, pois a umidade interna cria mofo.",
+    "tags_produtos": ["limpa-estofados", "eliminador-enzimatico", "extratora"]
+  },
+  {
+    "id": "panela-queimada-fundo",
+    "titulo": "Como tirar fundo queimado de panela",
+    "superficie": "Panela / Alumínio ou inox",
+    "sujeira": "Alimento carbonizado",
+    "palavras_chave": ["panela", "queimada", "fundo", "preto", "queimou", "aluminio", "cozinha"],
+    "resposta_voz": "Cubra o fundo com água quente e detergente ou bicarbonato, ferva por alguns minutos para soltar a crosta e finalize com esponja não abrasiva.",
+    "nao_fazer": "Não use palha de aço agressiva em antiaderente riscado nem misture produtos químicos na panela quente.",
+    "tags_produtos": ["desengordurante", "bicarbonato-neutro", "microfibra"]
+  },
+  {
+    "id": "teclado-notebook-poeira",
+    "titulo": "Como limpar teclado e tela de notebook",
+    "superficie": "Eletrônicos / Tela e teclado",
+    "sujeira": "Poeira, migalhas e oleosidade",
+    "palavras_chave": ["notebook", "teclado", "tela", "monitor", "poeira", "pc", "computador"],
+    "resposta_voz": "Desligue o aparelho e retire da tomada. Remova migalhas com pincel seco ou ar, e passe microfibra levemente umedecida com limpador próprio para telas sem escorrer.",
+    "nao_fazer": "Não borrife líquido direto na tela nem use álcool comum, acetona ou limpa-vidros doméstico.",
+    "tags_produtos": ["limpa-telas", "escova-detalhes", "microfibra"]
+  },
+  {
+    "id": "sofa-couro-hidratacao",
+    "titulo": "Como limpar e hidratar sofá de couro",
+    "superficie": "Couro natural ou sintético",
+    "sujeira": "Sujeira leve e ressecamento",
+    "palavras_chave": ["couro", "sofa", "poltrona", "hidratar", "banco", "ressecado"],
+    "resposta_voz": "Limpe com pano de microfibra levemente úmido e sabão neutro específico para couro, seque bem e aplique um hidratante de couro em camada fina.",
+    "nao_fazer": "Não use álcool, solventes ou escovas duras, que ressecam e descascam o couro.",
+    "tags_produtos": ["limpa-couro", "microfibra", "coringa"]
+  },
+  {
+    "id": "vaso-sanitario-incrustacao",
+    "titulo": "Como tirar crosta e mancha do vaso sanitário",
+    "superficie": "Louça sanitária / Vaso",
+    "sujeira": "Calcário e manchas internas",
+    "palavras_chave": ["vaso", "sanitario", "privada", "crosta", "amarelo", "banheiro", "pedra"],
+    "resposta_voz": "Feche a ventilação com janela aberta e luvas, aplique um limpador desincrustante próprio para louças sanitárias sob a borda, aguarde o tempo do rótulo e esfregue com escova sanitária.",
+    "nao_fazer": "Nunca misture água sanitária com limpa-pedras ou ácidos, pois libera gás tóxico.",
+    "tags_produtos": ["desincrustante-acido", "coringa"]
+  },
+  {
+    "id": "chiclete-roupa-tecido",
+    "titulo": "Como tirar chiclete grudado na roupa",
+    "superficie": "Roupa / Tecido",
+    "sujeira": "Chiclete ou goma de mascar",
+    "palavras_chave": ["chiclete", "goma", "roupa", "calca", "grudado", "tecido"],
+    "resposta_voz": "Endureça o chiclete com gelo dentro de um saco plástico por alguns minutos para ele soltar em blocos; depois remova restos com espátula plástica e lave normalmente.",
+    "nao_fazer": "Não passe ferro quente por cima do chiclete antes de remover, pois derrete ainda mais na fibra.",
+    "tags_produtos": ["removedor-chiclete", "microfibra"]
+  },
+  {
+    "id": "cortina-box-mofo",
+    "titulo": "Como tirar mofo de cortina de box",
+    "superficie": "Cortina plástica ou tecido PVC",
+    "sujeira": "Mofo e limo",
+    "palavras_chave": ["cortina", "box", "mofo", "plastico", "pvc", "banheiro"],
+    "resposta_voz": "Retire a cortina, deixe de molho em água com detergente neutro ou produto antimofo compatível com PVC, esfregue suavemente e enxágue bem antes de pendurar.",
+    "nao_fazer": "Não use água fervente que encolha ou deforme o plástico do PVC.",
+    "tags_produtos": ["antimofo", "microfibra", "coringa"]
+  },
+  {
+    "id": "ar-condicionado-filtro-poeira",
+    "titulo": "Como limpar filtro do ar-condicionado split",
+    "superficie": "Filtro de ar-condicionado",
+    "sujeira": "Poeira acumulada e odor",
+    "palavras_chave": ["ar condicionado", "split", "filtro", "poeira", "cheiro", "limpar"],
+    "resposta_voz": "Desligue o aparelho no disjuntor, abra a tampa, retire as telas dos filtros e lave em água corrente morna com detergente neutro. Seque totalmente na sombra antes de recolocar.",
+    "nao_fazer": "Não coloque filtros úmidos de volta nem use solventes ou jato de alta pressão nas aletas internas.",
+    "tags_produtos": ["escova-detalhes", "microfibra", "coringa"]
+  },
+  {
+    "id": "parede-giz-cera-crianca",
+    "titulo": "Como tirar giz de cera e lápis da parede",
+    "superficie": "Parede pintada (látex/acrílica)",
+    "sujeira": "Riscos de giz de cera ou lápis",
+    "palavras_chave": ["giz", "cera", "lapis", "parede", "crianca", "risco", "rabisco"],
+    "resposta_voz": "Teste primeiro em um canto escondido: use esponja mágica ou pano macio com detergente neutro em movimentos leves, sem pressionar demais para não tirar a tinta.",
+    "nao_fazer": "Não esfregue com lixa ou solvente forte em tinta fosca, pois abre marca brilhante.",
+    "tags_produtos": ["bicarbonato-neutro", "microfibra", "coringa"]
+  },
+  {
+    "id": "tenis-branco-entressola",
+    "titulo": "Como limpar tênis branco e entressola",
+    "superficie": "Borracha / Cabedal de tênis",
+    "sujeira": "Terra e encardido",
+    "palavras_chave": ["tenis", "branco", "sola", "entressola", "calcado", "sujo"],
+    "resposta_voz": "Retire os cadarços e palmilhas, escove o excesso de terra a seco e limpe a borracha e o tecido com espuma de sabão neutro e escova macia. Seque à sombra.",
+    "nao_fazer": "Não deixe de molho por horas nem seque direto no sol forte ou secadora, pois amarela e descola.",
+    "tags_produtos": ["escova-detalhes", "microfibra", "coringa"]
+  },
+  {
+    "id": "microondas-gordura-respingo",
+    "titulo": "Como tirar gordura grudada de micro-ondas",
+    "superficie": "Interior de micro-ondas",
+    "sujeira": "Respingos de comida e gordura",
+    "palavras_chave": ["microondas", "micro-ondas", "gordura", "respingo", "cheiro", "comida"],
+    "resposta_voz": "Aqueça um recipiente com água e rodelas de limão ou vinagre diluído por alguns minutos para soltar o vapor, aguarde esfriar e passe pano de microfibra úmido.",
+    "nao_fazer": "Não use esponja abrasiva metálica nas paredes internas nem borrife produto direto nas frestas.",
+    "tags_produtos": ["tira-gordura-frio", "microfibra", "coringa"]
+  },
+  {
+    "id": "calcada-oleo-carro-garagem",
+    "titulo": "Como tirar mancha de óleo de carro da garagem",
+    "superficie": "Concreto / Garagem",
+    "sujeira": "Óleo lubrificante ou graxa",
+    "palavras_chave": ["oleo", "carro", "garagem", "concreto", "calcada", "graxa", "vazamento"],
+    "resposta_voz": "Cubra o óleo fresco com absorvente seco para soltar o excesso, varra e aplique desengraxante alcalino pesado ou detergente automotivo esfregando com vassoura dura. Enxágue bem.",
+    "nao_fazer": "Não jogue gasolina ou solvente inflamável na garagem nem use em áreas sem ventilação.",
+    "tags_produtos": ["desengordurante", "tira-gordura-frio", "escova-furadeira"]
+  },
+  {
+    "id": "madeira-moveis-sem-manchar",
+    "titulo": "Como limpar madeira e móveis sem manchar",
+    "superficie": "Madeira laminada / Pisos / Móveis MDF",
+    "sujeira": "Poeira, marcas leves e perda de brilho",
+    "palavras_chave": ["madeira", "moveis", "mdf", "laminado", "piso", "manchar", "brilho", "estante", "armario"],
+    "resposta_voz": "Tire o pó seco primeiro com pano de microfibra ou vassoura macia. Em seguida, aplique um limpador próprio para madeira, laminado ou MDF com pano levemente umedecido e finalize com pano seco.",
+    "nao_fazer": "Não encharque madeira nem MDF com água ou balde direto, pois estufa e mancha; evite solventes fortes, cloro ou esponja abrasiva.",
+    "tags_produtos": ["limpa-madeira-laminado", "limpa-mdf", "microfibra"]
   }
 ]
