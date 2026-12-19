@@ -151,5 +151,32 @@
     "imagem_url": "",
     "tags": ["antimofo"],
     "link_afiliado": "https://meli.la/1fb5SQX"
+  },
+  {
+    "id": "p18",
+    "nome": "Limpa Madeira Laminados Sem Esforço Rápido Rendimento 20l",
+    "descricao": "Rendimento econômico para limpeza frequente de pisos de madeira e laminados.",
+    "faixa_preco": "R$ 120 a R$ 260",
+    "imagem_url": "",
+    "tags": ["limpa-madeira-laminado"],
+    "link_afiliado": "https://meli.la/1f8SEKu"
+  },
+  {
+    "id": "p19",
+    "nome": "Limpa Madeira 1 Litro Limpeza Brilho Pisos Madeira Laminado",
+    "descricao": "Limpa e renova o brilho de pisos de madeira e laminados sem excesso de umidade.",
+    "faixa_preco": "R$ 25 a R$ 60",
+    "imagem_url": "",
+    "tags": ["limpa-madeira-laminado"],
+    "link_afiliado": "https://meli.la/2D2x1f6"
+  },
+  {
+    "id": "p20",
+    "nome": "Limpa Móveis Mdf Mais Limpinho 500ml Dá Brilho E Protege",
+    "descricao": "Indicado para móveis em MDF, devolvendo brilho e proteção leve sem manchar.",
+    "faixa_preco": "R$ 15 a R$ 40",
+    "imagem_url": "",
+    "tags": ["limpa-mdf"],
+    "link_afiliado": "https://meli.la/2iEm6yo"
   }
 ]
