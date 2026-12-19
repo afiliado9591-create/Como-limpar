@@ -282,6 +282,7 @@
   <script>
     let baseDados = [];
     let catalogoProdutos = [];
+    let falaTimer = null;
     const stopwords = new Set([
       "como","tirar","limpar","remover","fazer","para","com","sem","por",
       "uma","uns","umas","que","qual","quais","onde","sobre","esta","esse",
@@ -307,14 +308,43 @@
 
     function falar(texto) {
       if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
+      const synth = window.speechSynthesis;
+      if (falaTimer) {
+        clearTimeout(falaTimer);
+        falaTimer = null;
+      }
+
       const utter = new SpeechSynthesisUtterance(texto);
       utter.lang = "pt-BR";
       utter.rate = 1.05;
-      window.speechSynthesis.speak(utter);
+
+      const vozes = synth.getVoices ? synth.getVoices() : [];
+      const vozPt = vozes.find(v => (v.lang || "").toLowerCase().startsWith("pt-br"))
+        || vozes.find(v => (v.lang || "").toLowerCase().startsWith("pt"));
+      if (vozPt) utter.voice = vozPt;
+
+      utter.onerror = () => {};
+
+      try {
+        if (synth.paused) synth.resume();
+        if (synth.speaking || synth.pending) {
+          synth.cancel();
+          falaTimer = setTimeout(() => {
+            synth.resume();
+            synth.speak(utter);
+          }, 140);
+        } else {
+          synth.resume();
+          synth.speak(utter);
+        }
+      } catch (_) {}
     }
 
     function pararVoz() {
+      if (falaTimer) {
+        clearTimeout(falaTimer);
+        falaTimer = null;
+      }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
@@ -506,10 +536,7 @@
 
     function mostrarAvisoMic(msg) {
       const area = document.getElementById("resultArea");
-      area.insertAdjacentHTML(
-        "afterbegin",
-        `<div class="alert-box"><strong>Microfone:</strong> ${msg}</div>`
-      );
+      area.innerHTML = `<div class="alert-box"><strong>Microfone:</strong> ${msg}</div>`;
     }
 
     async function iniciarVoz() {
@@ -575,6 +602,10 @@
     }
 
     carregarBases();
+
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
   </script>
 </body>
 </html>
