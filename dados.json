@@ -361,5 +361,93 @@
     "nao_fazer": "Não use solventes derivados de petróleo, querosene, água sanitária pura ou ceras comuns, que ressecam, mancham e deixam o piso de borracha escorregadio.",
     "tags_produtos": ["piso-borracha"],
     "produto_principal": "limpador-piso-borracha-plastico-antiderrapante-500ml"
+  },
+  {
+    "id": "dar-brilho-marmores-granitos",
+    "titulo": "Como dar brilho em mármores e granitos",
+    "superficie": "Mármore e granito",
+    "sujeira": "Opacidade e perda de brilho",
+    "palavras_chave": ["brilho marmore", "brilho granito", "dar brilho marmore", "revitalizar marmore", "revitalizar granito", "pedra polida"],
+    "resposta_voz": "Para dar brilho em mármores e granitos, limpe a superfície com pano úmido e detergente neutro, seque completamente, aplique um revitalizador próprio conforme a cor clara ou escura da pedra e lustre com pano de microfibra seco.",
+    "nao_fazer": "Não use vinagre, limão, água sanitária, limpa-pedra ácido ou cera comum, pois corroem o brilho natural e deixam a pedra manchada ou escorregadia.",
+    "tags_produtos": ["marmore-granito"],
+    "produto_principal": "revitalizador-marmore-granito-black-to-black-140ml"
+  },
+  {
+    "id": "limpar-aluminio-rodas-portoes",
+    "titulo": "Limpeza de alumínio, rodas, portões e grades",
+    "superficie": "Alumínio e metais (rodas, portões e grades)",
+    "sujeira": "Fuligem, oxidação leve e sujeira encardida",
+    "palavras_chave": ["aluminio", "rodas", "roda aluminio", "portao", "portoes", "grades", "metais", "anodizado"],
+    "resposta_voz": "Para limpar alumínio, rodas, portões e grades, aplique um limpador específico para alumínio sobre a superfície fria e à sombra, espalhe com esponja macia ou pincel sem riscar, aguarde o tempo indicado no rótulo e enxágue bem com água.",
+    "nao_fazer": "Não aplique sob sol forte, não deixe o produto secar na peça e não use palha de aço ou ácido muriático, que mancham e corroem o alumínio.",
+    "tags_produtos": ["aluminio-rodas"],
+    "produto_principal": "limpador-aluminio-anodizado-rodas-500ml"
+  },
+  {
+    "id": "limpar-caixa-gordura",
+    "titulo": "Como limpar caixa de gordura",
+    "superficie": "Caixa de gordura e encanamento",
+    "sujeira": "Gordura acumulada, crostas e mau cheiro",
+    "palavras_chave": ["caixa de gordura", "gordura pia", "ralo gordura", "entupimento gordura", "mau cheiro pia", "bacterias caixa gordura"],
+    "resposta_voz": "Para limpar e manter a caixa de gordura, retire os resíduos sólidos maiores com luvas e aplique um limpador biológico com bactérias específicas diretamente na caixa ou pelo ralo da pia à noite, seguindo a dosagem da embalagem.",
+    "nao_fazer": "Não jogue soda cáustica pura em excesso, óleo usado ou água sanitária junto com limpador biológico, pois matam as bactérias benéficas e podem danificar os canos.",
+    "tags_produtos": ["caixa-gordura"],
+    "produto_principal": "all-trat-limpa-caixa-gordura-500g-3un"
+  },
+  {
+    "id": "limpar-higienizar-maquina-lavar",
+    "titulo": "Como limpar e higienizar máquina de lavar",
+    "superficie": "Máquina de lavar roupas (tambor e cesto)",
+    "sujeira": "Resíduos de sabão, amaciante, fiapos e mau cheiro",
+    "palavras_chave": ["maquina de lavar", "higienizar maquina", "limpar lavadora", "cheiro maquina lavar", "tambor maquina", "pastilha maquina"],
+    "resposta_voz": "Para limpar e higienizar a máquina de lavar, retire os fiapos do filtro, coloque uma pastilha higienizadora no tambor vazio e rode um ciclo completo de lavagem, de preferência com água morna ou no nível alto. Ao final, limpe a borracha e deixe a tampa aberta para secar.",
+    "nao_fazer": "Não misture pastilha higienizadora com água sanitária ou outros químicos no mesmo ciclo e não deixe a máquina fechada logo após lavar.",
+    "tags_produtos": ["maquina-lavar"],
+    "produto_principal": "kit-12-pastilhas-higienizar-maquina-lavar"
+  },
+  {
+    "id": "limpar-prata",
+    "titulo": "Como limpar prata",
+    "superficie": "Joias, talheres e peças de prata",
+    "sujeira": "Escurecimento e oxidação natural",
+    "palavras_chave": ["prata", "limpar prata", "joia prata", "corrente prata", "anel prata", "prata escurecida", "monzi"],
+    "resposta_voz": "Para limpar prata, mergulhe a peça na solução limpa-prata por poucos segundos conforme o rótulo, enxágue imediatamente em água corrente, seque muito bem e finalize polindo suavemente com flanela mágica.",
+    "nao_fazer": "Não deixe a prata de molho por muito tempo, não use pasta de dente abrasiva nem aplique o líquido em peças com pérolas, pedras porosas ou banho envelhecido.",
+    "tags_produtos": ["prata"],
+    "produto_principal": "kit-monzi-35ml-limpa-prata-flanela-magica"
+  },
+  {
+    "id": "limpar-gordura-pesada",
+    "titulo": "Como limpar gordura pesada",
+    "superficie": "Pisos, áreas de serviço, oficinas e superfícies laváveis",
+    "sujeira": "Gordura pesada, graxa e óleo impregnado",
+    "palavras_chave": ["gordura pesada", "graxa", "oleo piso", "desengraxante", "sabao querosene", "sujeira pesada gordura"],
+    "resposta_voz": "Para limpar gordura pesada, dilua o limpador concentrado conforme o grau de sujeira indicado no rótulo, aplique sobre a área, esfregue com vassoura ou escova adequada e enxágue bem com água até remover todo o resíduo.",
+    "nao_fazer": "Não use perto de chamas, faíscas ou fontes de calor, não aplique em superfícies sensíveis sem testar antes e nunca misture com água sanitária.",
+    "tags_produtos": ["gordura-pesada"],
+    "produto_principal": "sabao-querosene-1l-concentrado-casa-limpa"
+  },
+  {
+    "id": "limpar-quintal-musgo-lodo",
+    "titulo": "Como limpar quintal com musgo e lodo",
+    "superficie": "Quintal, calçadas e áreas externas",
+    "sujeira": "Musgo, lodo, limo verde e odores",
+    "palavras_chave": ["quintal", "musgo", "lodo", "limo quintal", "calcada verde", "area externa", "odores quintal"],
+    "resposta_voz": "Para limpar quintal com musgo e lodo, molhe levemente a área externa, aplique o limpador específico para quintal conforme a diluição do rótulo, deixe agir para soltar o limo, esfregue com vassoura de cerdas firmes e enxágue bem.",
+    "nao_fazer": "Não deixe animais de estimação circularem sobre o produto antes do enxágue completo e não misture com outros produtos químicos.",
+    "tags_produtos": ["quintal-lodo"],
+    "produto_principal": "limpa-quintal-1kg-musgo-lodo-odores"
+  },
+  {
+    "id": "limpeza-telhado",
+    "titulo": "Limpeza de telhado",
+    "superficie": "Telhas e coberturas",
+    "sujeira": "Fungos, limo preto, musgo e encardido",
+    "palavras_chave": ["telhado", "telha", "limpar telhado", "limpa telha", "fungos telhado", "telha escura", "limo telhado"],
+    "resposta_voz": "Para limpar telhado, trabalhe com equipamento de segurança e calçado antiderrapante, aplique o limpa-telhas antifungos diluído conforme o fabricante com pulverizador, aguarde o tempo de ação indicado e enxágue com água.",
+    "nao_fazer": "Não suba em telhado molhado sem segurança, não use lavadora de alta pressão muito perto em telhas frágeis e não misture o produto com ácidos ou amônia.",
+    "tags_produtos": ["telhado"],
+    "produto_principal": "limpa-telha-anti-fungos-3-poderes-5l"
   }
  ]
