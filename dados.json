@@ -328,5 +328,38 @@
     "nao_fazer": "Não use solventes fortes como thinner, acetona, palha de aço ou água muito quente, que podem manchar, riscar ou deformar as lâminas de PVC.",
     "tags_produtos": ["forro-pvc"],
     "produto_principal": "solucao-limpadora-pvc-1000ml-tigre"
+  },
+  {
+    "id": "limpar-cadeira-pvc-branca",
+    "titulo": "Como limpar cadeira de PVC branca",
+    "superficie": "Cadeira de PVC e plástico branco",
+    "sujeira": "Encardido, manchas de sol, poeira e marcas",
+    "palavras_chave": ["cadeira pvc", "cadeira branca", "cadeira plastica", "plastico branco", "mesa plastica", "encardido plastico"],
+    "resposta_voz": "Para limpar cadeira de PVC branca, lave primeiro com água e detergente neutro para tirar a poeira solta, aplique um limpador multiuso ou pasta limpa a seco com esponja macia nas manchas encardidas e enxágue bem antes de secar à sombra.",
+    "nao_fazer": "Não use palha de aço, lixa, saponáceo abrasivo ou solventes fortes como thinner e acetona, pois riscam o plástico e fazem a cadeira encardir ainda mais rápido.",
+    "tags_produtos": ["cadeira-pvc"],
+    "produto_principal": "limpador-cadeira-pvc-plastico-branco"
+  },
+  {
+    "id": "limpar-box-banheiro",
+    "titulo": "Como limpar box de banheiro",
+    "superficie": "Vidro temperado e box de banheiro",
+    "sujeira": "Gordura corporal, crosta de sabão e marcas de água",
+    "palavras_chave": ["box", "box banheiro", "vidro box", "mancha vidro", "sabao box", "blindex"],
+    "resposta_voz": "Para limpar box de banheiro, aplique um limpa-box específico sobre o vidro seco ou levemente úmido, espalhe com esponja macia sem riscar, aguarde o tempo indicado no rótulo, enxágue bem e puxe a água com rodo.",
+    "nao_fazer": "Não use palha de aço, lado verde áspero de esponja velha ou ácido muriático, pois riscam o vidro temperado e corroem os perfis e roldanas.",
+    "tags_produtos": ["box-banheiro"],
+    "produto_principal": "limpa-box-banheiro-duratto-500ml"
+  },
+  {
+    "id": "limpar-pisos-borracha",
+    "titulo": "Como limpar pisos de borracha",
+    "superficie": "Piso de borracha e modular antiderrapante",
+    "sujeira": "Marcas de solado, poeira impregnada e gordura",
+    "palavras_chave": ["piso borracha", "pisos de borracha", "piso academia", "piso antiderrapante", "piso modular", "emborrachado"],
+    "resposta_voz": "Para limpar pisos de borracha, varra ou aspire bem toda a poeira e areia, aplique um limpador próprio para piso emborrachado ou flotador diluído conforme o rótulo, esfregue com vassoura de cerdas macias e finalize com pano úmido bem torcido.",
+    "nao_fazer": "Não use solventes derivados de petróleo, querosene, água sanitária pura ou ceras comuns, que ressecam, mancham e deixam o piso de borracha escorregadio.",
+    "tags_produtos": ["piso-borracha"],
+    "produto_principal": "limpador-piso-borracha-plastico-antiderrapante-500ml"
   }
  ]
