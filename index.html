@@ -692,22 +692,27 @@
 
     function renderFallback(pergunta) {
       const area = document.getElementById("resultArea");
-      const coringas = catalogoProdutos.filter(p => (p.tags || []).includes("coringa")).slice(0, 4);
-      const msg = "Ainda não tenho um guia exato para essa busca. Use detergente neutro, faça um teste em uma área escondida e nunca misture água sanitária com vinagre ou amônia.";
+      const coringas = catalogoProdutos.filter(p => (p.tags || []).includes("coringa"));
+      const restantes = catalogoProdutos.filter(p => !(p.tags || []).includes("coringa"));
+      const lista10 = [...coringas, ...restantes].slice(0, 10);
+
+      const msgFala = "Não tenho resposta para essa pergunta, mas logo mais abaixo tem uma lista de produtos em promoção no Mercado Livre para todo tipo de limpeza.";
+      const msgTexto = msgFala;
+
       area.innerHTML = `
         <div class="card">
-          <span class="badge">Orientação segura geral</span>
-          <h2>Não encontrei um caso exato para "${pergunta}"</h2>
-          <p>${msg}</p>
+          <span class="badge">Sem resposta exata</span>
+          <h2>Não encontrei um guia para "${pergunta}"</h2>
+          <p>${msgTexto}</p>
           <div class="alert-box">
             <strong>Regra de ouro:</strong> Nunca misture cloro/água sanitária com amônia, vinagre ou limpadores ácidos.
           </div>
         </div>
         <div class="card">
-          <h2>Itens coringa mais usados</h2>
-          <div class="banner-inline">Esse é o produto para limpar e resolver este problema:</div>
+          <h2>Produtos em promoção no Mercado Livre para todo tipo de limpeza</h2>
+          <div class="banner-inline">Lista com até 10 opções para ajudar na limpeza:</div>
           <div class="products-grid">
-            ${coringas.map((p, idx) => `
+            ${lista10.map((p, idx) => `
               <div class="product-card ${idx === 0 ? "principal" : ""}">
                 <div>
                   ${idx === 0 ? `<span class="principal-tag">★ Destaque</span>` : ""}
@@ -726,9 +731,9 @@
           </div>
         </div>
       `;
-      atualizarFlutuante("Item coringa recomendado", coringas[0] || null);
+      atualizarFlutuante("Promoção / limpeza geral", lista10[0] || null);
       sincronizarBotaoVoz();
-      falar(msg);
+      falar(msgFala);
     }
 
     document.getElementById("searchForm").addEventListener("submit", e => {
