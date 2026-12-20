@@ -331,5 +331,59 @@
     "imagem_url": "",
     "tags": ["forro-pvc"],
     "link_afiliado": "https://meli.la/1f7mM32"
+  },
+  {
+    "id": "limpador-cadeira-pvc-plastico-branco",
+    "nome": "Limpador para Cadeira de PVC e Plástico Branco",
+    "descricao": "Indicado para remover encardido e devolver o aspecto limpo a cadeiras e móveis de PVC branco.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["cadeira-pvc"],
+    "link_afiliado": "https://meli.la/1d7aZhb"
+  },
+  {
+    "id": "pasta-limpa-a-seco",
+    "nome": "Pasta Limpa a Seco",
+    "descricao": "Remove manchas difíceis e sujeira impregnada em plásticos, PVC e superfícies laváveis.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["cadeira-pvc"],
+    "link_afiliado": "https://meli.la/23b6taR"
+  },
+  {
+    "id": "limpa-box-banheiro-duratto-500ml",
+    "nome": "Limpa Box De Banheiro Duratto - 500ml",
+    "descricao": "Remove gordura corporal, resíduos de sabonete e manchas de água no vidro do box.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["box-banheiro"],
+    "link_afiliado": "https://meli.la/1S9iF7h"
+  },
+  {
+    "id": "limpador-banheiras-tubulacoes-force-plus-1kg",
+    "nome": "Limpador De Banheiras E Tubulações Force Plus 1kg",
+    "descricao": "Higieniza e remove acúmulos orgânicos e resíduos de sabão em banheiras e ralos.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["box-banheiro"],
+    "link_afiliado": "https://meli.la/1ZRiqzU"
+  },
+  {
+    "id": "limpador-piso-borracha-plastico-antiderrapante-500ml",
+    "nome": "Limpador Piso Borracha Plástico Antiderrapante Modular 500ml",
+    "descricao": "Formulado especificamente para limpeza segura de pisos emborrachados e modulares.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["piso-borracha"],
+    "link_afiliado": "https://meli.la/1KSmjUS"
+  },
+  {
+    "id": "solubrilho-limpador-piso-flotador-5l",
+    "nome": "Solubrilho Limpador Limpa Piso Flotador em Galão 5 L",
+    "descricao": "Limpador flotador de alto rendimento para remoção de sujeira pesada em pisos laváveis.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["piso-borracha"],
+    "link_afiliado": "https://meli.la/1Ab4bmK"
   }
  ]
