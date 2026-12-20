@@ -385,5 +385,95 @@
     "imagem_url": "",
     "tags": ["piso-borracha"],
     "link_afiliado": "https://meli.la/1Ab4bmK"
+  } .
+  {
+    "id": "revitalizador-marmore-granito-black-to-black-140ml",
+    "nome": "Revitalizador Para Mármore E Granito Black To Black - 140ml",
+    "descricao": "Realça a cor e devolve brilho intenso para superfícies de mármore e granito escuros.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["marmore-granito"],
+    "link_afiliado": "https://meli.la/1EXUH5S"
+  },
+  {
+    "id": "limpa-granito-marmore-realca-cor-claras-brilho",
+    "nome": "Limpa Granito Mármore Realça Cor Claras Brilho Revitalizador",
+    "descricao": "Revitalizador para limpeza e brilho em mármores e granitos de cores claras.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["marmore-granito"],
+    "link_afiliado": "https://meli.la/2PVdbL2"
+  },
+  {
+    "id": "limpador-aluminio-anodizado-rodas-500ml",
+    "nome": "Limpador De Aluminio Anodizado Rodas Portas Janelas 500ml",
+    "descricao": "Limpa e remove encardido em alumínio anodizado, rodas, portas e janelas.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["aluminio-rodas"],
+    "link_afiliado": "https://meli.la/1fNuNwz"
+  },
+  {
+    "id": "limpador-portoes-janelas-grades-aluminio",
+    "nome": "Limpador De Portões Janelas Grades Portas Em Metais Alumínio",
+    "descricao": "Indicado para limpeza externa de portões, grades, portas e esquadrias de alumínio.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["aluminio-rodas"],
+    "link_afiliado": "https://meli.la/33cxrMy"
+  },
+  {
+    "id": "all-trat-limpa-caixa-gordura-500g-3un",
+    "nome": "All Trat Limpa Caixa De Gordura Bacterias 500g - (3un)",
+    "descricao": "Tratamento biológico com bactérias que digerem a gordura e reduzem odores na caixa.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["caixa-gordura"],
+    "link_afiliado": "https://meli.la/1gpLgXf"
+  },
+  {
+    "id": "kit-12-pastilhas-higienizar-maquina-lavar",
+    "nome": "Kit 12 Pastilhas P/ Higienizar Limpar Máquina De Lavar Roupa",
+    "descricao": "Remove resíduos de sabão, odores e sujeira acumulada no tambor da lavadora.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["maquina-lavar"],
+    "link_afiliado": "https://meli.la/2ksbS3r"
+  },
+  {
+    "id": "kit-monzi-35ml-limpa-prata-flanela-magica",
+    "nome": "Kit 1 Monzi 35 Ml Limpa Prata 1 Flanela Magica Original",
+    "descricao": "Limpa oxidação instantaneamente e devolve o brilho de joias e peças de prata.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["prata"],
+    "link_afiliado": "https://meli.la/2fW4V11"
+  },
+  {
+    "id": "sabao-querosene-1l-concentrado-casa-limpa",
+    "nome": "Sabão De Querosene 1l Limpador Concentrado Casa Limpa",
+    "descricao": "Limpador concentrado com alto poder desengordurante para sujeira e gordura pesada.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["gordura-pesada"],
+    "link_afiliado": "https://meli.la/2btCneS"
+  },
+  {
+    "id": "limpa-quintal-1kg-musgo-lodo-odores",
+    "nome": "Limpa Quintal 1kg Limpeza Externa Musgo Lodo E Odores",
+    "descricao": "Remove musgo, lodo escorregadio e odores em quintais, calçadas e áreas externas.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["quintal-lodo"],
+    "link_afiliado": "https://meli.la/16poXKA"
+  },
+  {
+    "id": "limpa-telha-anti-fungos-3-poderes-5l",
+    "nome": "Limpa Telha Limpeza De Telhado Anti Fungos 3 Poderes 5lts",
+    "descricao": "Galão de 5 litros com ação antifungos para remover limo e escurecimento de telhados.",
+    "faixa_preco": "Consulte no ML",
+    "imagem_url": "",
+    "tags": ["telhado"],
+    "link_afiliado": "https://meli.la/2pNDpFi"
   }
  ]
