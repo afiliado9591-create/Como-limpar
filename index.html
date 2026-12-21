@@ -885,7 +885,15 @@
       });
     }
 
-    // Botão Instalar App (PWA)
+    // Botão Instalar App (PWA) + fallback de download direto
+    const jaInstalado =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (jaInstalado) {
+      btnInstall.classList.add("hidden");
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -900,14 +908,24 @@
     btnInstall.addEventListener("click", async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
+        const { outcome } = await deferredPrompt.userChoice;
         deferredPrompt = null;
-      } else {
-        abrirModal(
-          "Como instalar o app",
-          "No menu do navegador (⋮ no Chrome ou Compartilhar no iPhone), toque em 'Adicionar à tela inicial' ou 'Instalar app'."
-        );
+        if (outcome === "accepted") {
+          btnInstall.classList.add("hidden");
+        }
+        return;
       }
+
+      const atalhoHtml = '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://como-limpar.pages.dev/"><title>Como limpar</title>';
+      const blob = new Blob([atalhoHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Como-limpar-atalho.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     });
 
     // Carregar JSONs e registrar Service Worker
