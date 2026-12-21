@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>Gerar ícones</title></head>
+<body>
+  <button id="b192">Baixar icon-192.png</button>
+  <button id="b512">Baixar icon-512.png</button>
+  <script>
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#0f766e"/>
+      <path d="M32 14C32 14 18 30.2 18 39.5C18 47.232 24.268 53.5 32 53.5C39.732 53.5 46 47.232 46 39.5C46 30.2 32 14 32 14Z" fill="#ffffff"/>
+      <path d="M26 40.5L30.2 44.7L38.5 35.5" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M47 16L48.5 19.5L52 21L48.5 22.5L47 26L45.5 22.5L42 21L45.5 19.5L47 16Z" fill="#facc15"/>
+    </svg>`;
+
+    function baixar(tamanho, nome) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = tamanho;
+        canvas.height = tamanho;
+        canvas.getContext("2d").drawImage(img, 0, 0, tamanho, tamanho);
+        const a = document.createElement("a");
+        a.download = nome;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    b192.onclick = () => baixar(192, "icon-192.png");
+    b512.onclick = () => baixar(512, "icon-512.png");
+  </script>
+</body>
+</html>
