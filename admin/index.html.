@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Como limpar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f8; color: #0f172a; margin: 0; padding: 16px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+    input, textarea, button { font: inherit; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; }
+    button { border: 0; border-radius: 8px; padding: 9px 14px; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
+    button.sec { background: #e2e8f0; color: #0f172a; }
+    button.del { background: #b91c1c; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .checks label { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="loginBox" class="card">
+      <h2>Entrar no /admin</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="E-mail" required autocomplete="username" />
+        <input type="password" id="password" placeholder="Senha" required autocomplete="current-password" />
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="loginMsg"></p>
+    </section>
+
+    <section id="panelBox" class="hide">
+      <div class="card row" style="justify-content:space-between;">
+        <strong>Painel Como limpar</strong>
+        <button type="button" class="sec" id="btnLogout">Sair</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" data-tab="pendentes">Pendentes</button>
+        <button type="button" data-tab="respostas" class="sec">Respostas</button>
+        <button type="button" data-tab="produtos" class="sec">Produtos</button>
+      </div>
+
+      <div id="tab-pendentes" class="card">
+        <div class="row">
+          <button type="button" class="del" id="delPendentesSel">Excluir selecionados</button>
+        </div>
+        <div id="listaPendentes"></div>
+      </div>
+
+      <div id="tab-respostas" class="card hide">
+        <h3>Nova / Editar resposta</h3>
+        <form id="formResposta">
+          <input type="hidden" id="respId" />
+          <input id="respTitulo" placeholder="Título" required />
+          <input id="respSuperficie" placeholder="Superfície" />
+          <input id="respSujeira" placeholder="Sujeira" />
+          <textarea id="respVoz" rows="3" placeholder="Resposta / voz" required></textarea>
+          <input id="respNaoFazer" placeholder="O que NÃO fazer" />
+          <input id="respSinonimos" placeholder="Sinônimos (separados por vírgula)" />
+          <div class="checks" id="respProdutosChecks"></div>
+          <div class="row">
+            <button type="submit">Salvar resposta</button>
+            <button type="button" class="sec" id="limparResp">Limpar</button>
+          </div>
+        </form>
+        <div class="row">
+          <button type="button" class="del" id="delRespostasSel">Excluir selecionadas</button>
+        </div>
+        <div id="listaRespostas"></div>
+      </div>
+
+      <div id="tab-produtos" class="card hide">
+        <h3>Novo / Editar produto</h3>
+        <form id="formProduto">
+          <input type="hidden" id="prodId" />
+          <input id="prodNome" placeholder="Nome do produto" required />
+          <input id="prodImagem" placeholder="URL da imagem" />
+          <input id="prodLink" placeholder="Link de afiliado" required />
+          <input id="prodPreco" placeholder="Faixa de preço" />
+          <input id="prodDesc" placeholder="Descrição curta" />
+          <div class="checks" id="prodRespostasChecks"></div>
+          <div class="row">
+            <button type="submit">Salvar produto</button>
+            <button type="button" class="sec" id="limparProd">Limpar</button>
+          </div>
+        </form>
+        <div class="row">
+          <button type="button" class="del" id="delProdutosSel">Excluir selecionados</button>
+        </div>
+        <div id="listaProdutos"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let cacheRespostas = [];
+    let cacheProdutos = [];
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, { credentials: "same-origin", ...opts });
+      if (r.status === 401) {
+        document.getElementById("panelBox").classList.add("hide");
+        document.getElementById("loginBox").classList.remove("hide");
+        throw new Error("Sessão expirada.");
+      }
+      return r.json();
+    }
+
+    function confirmarExclusao(qtd) {
+      return window.confirm(qtd > 1 ? `Excluir ${qtd} itens selecionados?` : "Excluir este item?");
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const r = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ email, password })
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        document.getElementById("loginMsg").textContent = data.error || "Falha no login.";
+        return;
+      }
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("loginBox").classList.add("hide");
+      document.getElementById("panelBox").classList.remove("hide");
+      await carregarTudo();
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", async () => {
+      await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
+      location.reload();
+    });
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        ["pendentes", "respostas", "produtos"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hide", t !== tab);
+        });
+      });
+    });
+
+    function renderChecks(containerId, list, selectedIds) {
+      const box = document.getElementById(containerId);
+      box.textContent = "";
+      const set = new Set(selectedIds || []);
+      list.forEach((it) => {
+        const lbl = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = String(it.id);
+        cb.checked = set.has(it.id);
+        const span = document.createElement("span");
+        span.textContent = it.titulo || it.nome;
+        lbl.append(cb, span);
+        box.appendChild(lbl);
+      });
+    }
+
+    function getCheckedIds(containerId) {
+      return [...document.querySelectorAll(`#${containerId} input:checked`)].map((el) => Number(el.value));
+    }
+
+    async function carregarTudo() {
+      const [p, r, pr] = await Promise.all([
+        api("/api/admin/pendentes"),
+        api("/api/admin/respostas"),
+        api("/api/admin/produtos")
+      ]);
+      cacheRespostas = r.items || [];
+      cacheProdutos = pr.items || [];
+      renderPendentes(p.items || []);
+      renderRespostas(cacheRespostas);
+      renderProdutos(cacheProdutos);
+      renderChecks("respProdutosChecks", cacheProdutos, []);
+      renderChecks("prodRespostasChecks", cacheRespostas, []);
+    }
+
+    function renderPendentes(items) {
+      const box = document.getElementById("listaPendentes");
+      box.textContent = "";
+      items.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "sel-pend";
+        cb.value = String(it.id);
+        const title = document.createElement("strong");
+        title.textContent = ` (${it.quantidade}x) ${it.pergunta}`;
+        const respInput = document.createElement("textarea");
+        respInput.rows = 2;
+        respInput.placeholder = "Responder e publicar como guia...";
+        const row = document.createElement("div");
+        row.className = "row";
+        const btnPub = document.createElement("button");
+        btnPub.textContent = "Responder";
+        btnPub.onclick = async () => {
+          if (!respInput.value.trim()) return;
+          await api("/api/admin/pendentes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: it.id, titulo: it.pergunta, resposta_voz: respInput.value.trim() })
+          });
+          await carregarTudo();
+        };
+        const btnDel = document.createElement("button");
+        btnDel.className = "del";
+        btnDel.textContent = "Excluir";
+        btnDel.onclick = async () => {
+          if (!confirmarExclusao(1)) return;
+          await api("/api/admin/pendentes", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids: [it.id] })
+          });
+          await carregarTudo();
+        };
+        row.append(btnPub, btnDel);
+        div.append(cb, title, respInput, row);
+        box.appendChild(div);
+      });
+    }
+
+    function renderRespostas(items) {
+      const box = document.getElementById("listaRespostas");
+      box.textContent = "";
+      items.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "sel-resp";
+        cb.value = String(it.id);
+        const h = document.createElement("strong");
+        h.textContent = ` ${it.titulo}`;
+        const p = document.createElement("p");
+        p.textContent = it.resposta_voz;
+        const row = document.createElement("div");
+        row.className = "row";
+        const btnEdit = document.createElement("button");
+        btnEdit.className = "sec";
+        btnEdit.textContent = "Editar";
+        btnEdit.onclick = () => {
+          document.getElementById("respId").value = it.id;
+          document.getElementById("respTitulo").value = it.titulo;
+          document.getElementById("respSuperficie").value = it.superficie || "";
+          document.getElementById("respSujeira").value = it.sujeira || "";
+          document.getElementById("respVoz").value = it.resposta_voz || "";
+          document.getElementById("respNaoFazer").value = it.nao_fazer || "";
+          document.getElementById("respSinonimos").value = it.sinonimos || "";
+          renderChecks("respProdutosChecks", cacheProdutos, it.produto_ids || []);
+        };
+        const btnDel = document.createElement("button");
+        btnDel.className = "del";
+        btnDel.textContent = "Excluir";
+        btnDel.onclick = async () => {
+          if (!confirmarExclusao(1)) return;
+          await api("/api/admin/respostas", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids: [it.id] })
+          });
+          await carregarTudo();
+        };
+        row.append(btnEdit, btnDel);
+        div.append(cb, h, p, row);
+        box.appendChild(div);
+      });
+    }
+
+    function renderProdutos(items) {
+      const box = document.getElementById("listaProdutos");
+      box.textContent = "";
+      items.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "sel-prod";
+        cb.value = String(it.id);
+        const h = document.createElement("strong");
+        h.textContent = ` ${it.nome}`;
+        const p = document.createElement("p");
+        p.textContent = it.link_afiliado;
+        const row = document.createElement("div");
+        row.className = "row";
+        const btnEdit = document.createElement("button");
+        btnEdit.className = "sec";
+        btnEdit.textContent = "Editar";
+        btnEdit.onclick = () => {
+          document.getElementById("prodId").value = it.id;
+          document.getElementById("prodNome").value = it.nome;
+          document.getElementById("prodImagem").value = it.imagem_url || "";
+          document.getElementById("prodLink").value = it.link_afiliado || "";
+          document.getElementById("prodPreco").value = it.faixa_preco || "";
+          document.getElementById("prodDesc").value = it.descricao || "";
+          renderChecks("prodRespostasChecks", cacheRespostas, it.resposta_ids || []);
+        };
+        const btnDel = document.createElement("button");
+        btnDel.className = "del";
+        btnDel.textContent = "Excluir";
+        btnDel.onclick = async () => {
+          if (!confirmarExclusao(1)) return;
+          await api("/api/admin/produtos", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids: [it.id] })
+          });
+          await carregarTudo();
+        };
+        row.append(btnEdit, btnDel);
+        div.append(cb, h, p, row);
+        box.appendChild(div);
+      });
+    }
+
+    document.getElementById("formResposta").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("respId").value;
+      const payload = {
+        id: id ? Number(id) : undefined,
+        titulo: document.getElementById("respTitulo").value.trim(),
+        superficie: document.getElementById("respSuperficie").value.trim(),
+        sujeira: document.getElementById("respSujeira").value.trim(),
+        resposta_voz: document.getElementById("respVoz").value.trim(),
+        nao_fazer: document.getElementById("respNaoFazer").value.trim(),
+        sinonimos: document.getElementById("respSinonimos").value.trim(),
+        produto_ids: getCheckedIds("respProdutosChecks")
+      };
+      await api("/api/admin/respostas", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById("formResposta").reset();
+      document.getElementById("respId").value = "";
+      await carregarTudo();
+    });
+
+    document.getElementById("formProduto").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("prodId").value;
+      const payload = {
+        id: id ? Number(id) : undefined,
+        nome: document.getElementById("prodNome").value.trim(),
+        imagem_url: document.getElementById("prodImagem").value.trim(),
+        link_afiliado: document.getElementById("prodLink").value.trim(),
+        faixa_preco: document.getElementById("prodPreco").value.trim(),
+        descricao: document.getElementById("prodDesc").value.trim(),
+        resposta_ids: getCheckedIds("prodRespostasChecks")
+      };
+      await api("/api/admin/produtos", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById("formProduto").reset();
+      document.getElementById("prodId").value = "";
+      await carregarTudo();
+    });
+
+    document.getElementById("delPendentesSel").onclick = async () => {
+      const ids = [...document.querySelectorAll(".sel-pend:checked")].map((el) => Number(el.value));
+      if (!ids.length || !confirmarExclusao(ids.length)) return;
+      await api("/api/admin/pendentes", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+      await carregarTudo();
+    };
+
+    document.getElementById("delRespostasSel").onclick = async () => {
+      const ids = [...document.querySelectorAll(".sel-resp:checked")].map((el) => Number(el.value));
+      if (!ids.length || !confirmarExclusao(ids.length)) return;
+      await api("/api/admin/respostas", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+      await carregarTudo();
+    };
+
+    document.getElementById("delProdutosSel").onclick = async () => {
+      const ids = [...document.querySelectorAll(".sel-prod:checked")].map((el) => Number(el.value));
+      if (!ids.length || !confirmarExclusao(ids.length)) return;
+      await api("/api/admin/produtos", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+      await carregarTudo();
+    };
+
+    document.getElementById("limparResp").onclick = () => {
+      document.getElementById("formResposta").reset();
+      document.getElementById("respId").value = "";
+    };
+
+    document.getElementById("limparProd").onclick = () => {
+      document.getElementById("formProduto").reset();
+      document.getElementById("prodId").value = "";
+    };
+
+    api("/api/admin/pendentes").then((d) => {
+      document.getElementById("loginBox").classList.add("hide");
+      document.getElementById("panelBox").classList.remove("hide");
+      renderPendentes(d.items || []);
+      carregarTudo();
+    }).catch(() => {});
+  </script>
+</body>
+</html>
