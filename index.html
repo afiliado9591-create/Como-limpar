@@ -25,11 +25,7 @@
       --accent: #facc15;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
@@ -39,16 +35,8 @@
       padding-bottom: 120px;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 20px 16px 32px; }
+    header { text-align: center; margin-bottom: 20px; }
 
     .top-bar {
       display: flex;
@@ -67,17 +55,8 @@
       color: var(--primary);
     }
 
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .brand-icon { width: 44px; height: 44px; flex-shrink: 0; }
+    .brand-name { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
 
     .btn-install {
       appearance: none;
@@ -95,22 +74,10 @@
       transition: background 0.15s, color 0.15s;
     }
 
-    .btn-install:hover,
-    .btn-install:active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-install:hover, .btn-install:active { background: var(--primary); color: #fff; }
+    .btn-install.hidden { display: none; }
 
-    .btn-install.hidden {
-      display: none;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 460px;
-      margin: 0 auto;
-    }
+    .subtitle { color: var(--muted); font-size: 0.96rem; max-width: 460px; margin: 0 auto; }
 
     .search-box {
       display: flex;
@@ -150,11 +117,7 @@
       transition: background 0.15s, color 0.15s;
     }
 
-    .btn-mic.listening {
-      background: #dc2626;
-      color: #fff;
-      animation: pulse 1.2s infinite;
-    }
+    .btn-mic.listening { background: #dc2626; color: #fff; animation: pulse 1.2s infinite; }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
@@ -174,17 +137,9 @@
       flex-shrink: 0;
     }
 
-    .btn-search:active {
-      background: var(--primary-dark);
-    }
+    .btn-search:active { background: var(--primary-dark); }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .chip {
       border: none;
       background: var(--primary-soft);
@@ -215,25 +170,9 @@
       margin-bottom: 12px;
     }
 
-    .card h2 {
-      font-size: 1.35rem;
-      line-height: 1.25;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .answer-text {
-      font-size: 1rem;
-      color: #1e293b;
-      margin-bottom: 16px;
-    }
-
-    .voice-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .card h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 12px; color: var(--text); }
+    .answer-text { font-size: 1rem; color: #1e293b; margin-bottom: 16px; }
+    .voice-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
     .btn-voice {
       border: none;
@@ -246,24 +185,10 @@
       color: var(--text);
     }
 
-    .btn-voice.stop {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-voice.stop { background: var(--primary); color: #fff; }
+    .btn-voice.stop.speaking { background: var(--warn-bg); color: #fff; }
 
-    .btn-voice.stop.speaking {
-      background: var(--warn-bg);
-      color: #fff;
-    }
-
-    .cl-copy-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .cl-copy-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
     .cl-copy-btn {
       appearance: none;
       border: 1px solid var(--primary);
@@ -275,16 +200,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .cl-copy-btn.is-copied {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .cl-copy-status {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    .cl-copy-btn.is-copied { background: var(--primary); color: #ffffff; }
+    .cl-copy-status { font-size: 0.84rem; color: var(--muted); }
 
     .warning-box {
       background: var(--danger-bg);
@@ -295,17 +212,8 @@
       font-size: 0.92rem;
     }
 
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 20px 0 12px;
-      color: var(--text);
-    }
-
-    .products-grid {
-      display: grid;
-      gap: 12px;
-    }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 20px 0 12px; color: var(--text); }
+    .products-grid { display: grid; gap: 12px; }
 
     .product-card {
       background: var(--surface);
@@ -315,31 +223,11 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .product-card h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    .product-card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--text); }
+    .product-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
 
-    .product-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .product-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .product-price {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--primary);
-    }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .product-price { font-weight: 700; font-size: 0.92rem; color: var(--primary); }
 
     .btn-buy {
       display: inline-block;
@@ -371,27 +259,10 @@
       z-index: 50;
     }
 
-    .sticky-banner.hidden {
-      display: none;
-    }
-
-    .sticky-info {
-      min-width: 0;
-    }
-
-    .sticky-label {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      margin-bottom: 2px;
-    }
-
-    .sticky-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .sticky-banner.hidden { display: none; }
+    .sticky-info { min-width: 0; }
+    .sticky-label { font-size: 0.78rem; color: #cbd5e1; margin-bottom: 2px; }
+    .sticky-title { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .sticky-btn {
       flex-shrink: 0;
@@ -415,44 +286,15 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; max-width: 380px; width: 100%; padding: 20px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); }
+    .modal h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .modal p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .modal button { width: 100%; border: none; background: var(--primary); color: #fff; font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer; }
 
-    .modal {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 380px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal h3 {
-      margin-bottom: 8px;
-      font-size: 1.1rem;
-    }
-
-    .modal p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .modal button {
-      width: 100%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .hidden {
-      display: none;
-    }
+    .site-footer { text-align: center; margin-top: 24px; font-size: 0.8rem; opacity: 0.65; }
+    .site-footer a { color: var(--muted); text-decoration: none; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -494,6 +336,10 @@
     </div>
 
     <main id="resultArea"></main>
+
+    <footer class="site-footer">
+      <a href="./admin/">Admin</a>
+    </footer>
   </div>
 
   <div id="stickyBanner" class="sticky-banner hidden">
@@ -519,6 +365,7 @@
     let catalogoProdutos = [];
     let textoAtualVoz = "";
     let deferredPrompt = null;
+    const pendentesEnviados = new Set();
 
     const searchForm = document.getElementById("searchForm");
     const searchInput = document.getElementById("searchInput");
@@ -558,11 +405,7 @@
 
     function escaparHtml(str) {
       return (str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[m]);
     }
 
@@ -581,24 +424,19 @@
       area.select();
       area.setSelectionRange(0, area.value.length);
       let ok = false;
-      try {
-        ok = document.execCommand("copy");
-      } finally {
-        document.body.removeChild(area);
-      }
+      try { ok = document.execCommand("copy"); } finally { document.body.removeChild(area); }
       return ok;
     }
 
     function montarTextoGuia(guia, produto) {
-      const linhas = [
+      return [
         guia?.titulo || "Guia de limpeza",
         guia?.superficie ? `Superfície: ${guia.superficie}` : "",
         guia?.resposta_voz ? `Como fazer: ${guia.resposta_voz}` : "",
         guia?.nao_fazer ? `O que NÃO fazer: ${guia.nao_fazer}` : "",
         produto?.nome ? `Produto: ${produto.nome}` : "",
         produto?.link_afiliado ? `Link: ${produto.link_afiliado}` : ""
-      ].filter(Boolean);
-      return linhas.join("\n");
+      ].filter(Boolean).join("\n");
     }
 
     function initModuloCopiar(container, payload = {}) {
@@ -652,9 +490,7 @@
     }
 
     function pararVoz() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       atualizarBotaoVoz(false);
     }
 
@@ -670,7 +506,7 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function buscarGuia(consulta) {
+    function buscarGuiaLocal(consulta) {
       const q = normalizar(consulta);
       if (!q) return null;
 
@@ -711,12 +547,44 @@
       return melhorScore >= 6 ? melhor : null;
     }
 
-    function buscarProdutos(guia) {
-      if (!catalogoProdutos.length) return [];
-
-      if (!guia) {
-        return catalogoProdutos.slice(0, 10);
+    async function buscarGuiaAPI(consulta) {
+      const q = (consulta || "").trim();
+      if (!q) return null;
+      try {
+        const r = await fetch(`/api/busca?q=${encodeURIComponent(q)}`, { cache: "no-store" });
+        if (!r.ok) return null;
+        const data = await r.json();
+        const primeiro = Array.isArray(data.items) ? data.items[0] : null;
+        if (!primeiro) return null;
+        return {
+          ...primeiro,
+          produtos: Array.isArray(primeiro.produtos) ? primeiro.produtos : []
+        };
+      } catch {
+        return null;
       }
+    }
+
+    async function registrarPendenteAPI(pergunta) {
+      const texto = (pergunta || "").trim();
+      const norm = normalizar(texto);
+      if (texto.length < 3 || !norm || pendentesEnviados.has(norm)) return;
+      pendentesEnviados.add(norm);
+      try {
+        await fetch("/api/pendentes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pergunta: texto })
+        });
+      } catch {}
+    }
+
+    function buscarProdutos(guia) {
+      if (guia && Array.isArray(guia.produtos) && guia.produtos.length) {
+        return guia.produtos;
+      }
+      if (!catalogoProdutos.length) return [];
+      if (!guia) return catalogoProdutos.slice(0, 10);
 
       const lista = [];
       const vistos = new Set();
@@ -748,90 +616,75 @@
       if (!produtos.length) return "";
       const cards = produtos.map((p) => `
         <article class="product-card">
-          <h3>${escaparHtml(p.nome)}</h3>
+          <h3>${escaparHtml(p.nome || "Produto recomendado")}</h3>
           ${p.descricao ? `<p>${escaparHtml(p.descricao)}</p>` : ""}
           <div class="product-footer">
-            <span class="product-price">${escaparHtml(p.faixa_preco || "Consulte no ML")}</span>
-            <a class="btn-buy" href="${escaparHtml(p.link_afiliado)}" target="_blank" rel="noopener noreferrer">Ver no Mercado Livre</a>
+            <span class="product-price">${escaparHtml(p.faixa_preco || "Ver oferta")}</span>
+            <a class="btn-buy" href="${escaparHtml(p.link_afiliado || "#")}" target="_blank" rel="noopener noreferrer">Ver produto aqui</a>
           </div>
         </article>
       `).join("");
-
-      return `
-        <h3 class="section-title">Produtos indicados no Mercado Livre</h3>
-        <div class="products-grid">${cards}</div>
-      `;
+      return `<h3 class="section-title">Produtos recomendados</h3><div class="products-grid">${cards}</div>`;
     }
 
-    function atualizarBanner(guia, produtoPrincipal) {
-      if (!produtoPrincipal || !produtoPrincipal.link_afiliado) {
+    function atualizarSticky(produtos, isFallback = false) {
+      const principal = produtos[0];
+      if (!principal || !principal.link_afiliado) {
         stickyBanner.classList.add("hidden");
         return;
       }
-      stickyLabel.textContent = guia?.superficie ? `Principal para: ${guia.superficie}` : "Oferta em destaque";
-      stickyTitle.textContent = produtoPrincipal.nome || "Produto indicado";
-      stickyLink.href = produtoPrincipal.link_afiliado;
+      stickyLabel.textContent = isFallback ? "Ofertas gerais" : "Principal";
+      stickyTitle.textContent = principal.nome || "Produto recomendado";
+      stickyLink.href = principal.link_afiliado;
       stickyBanner.classList.remove("hidden");
     }
 
-    function executarBusca(consulta) {
-      const q = (consulta || "").trim();
-      if (!q) return;
-
-      searchInput.value = q;
-      const guia = buscarGuia(q);
+    function renderizarResultado(guia, consulta) {
       const produtos = buscarProdutos(guia);
-      const produtoPrincipal = produtos[0] || null;
+      const isFallback = !guia;
+      const titulo = guia ? guia.titulo : "Sem resposta cadastrada";
+      const resposta = guia ? guia.resposta_voz : FALLBACK_MSG;
+      const tag = guia ? [guia.superficie, guia.sujeira].filter(Boolean).join(" • ") : "Sugestão";
 
-      if (!guia) {
-        textoAtualVoz = FALLBACK_MSG;
-        resultArea.innerHTML = `
-          <section class="card" id="resultCard">
-            <div class="tag-pill">Pesquisa não encontrada</div>
-            <h2>Não encontrei um guia exato para "${escaparHtml(q)}"</h2>
-            <p class="answer-text">${escaparHtml(FALLBACK_MSG)}</p>
-            <div class="voice-controls">
-              <button type="button" class="btn-voice" id="btnReplayVoice">🔊 Ouvir novamente</button>
-              <button type="button" class="btn-voice stop" id="btnStopVoice">⏹ Parar voz</button>
-            </div>
-            <div class="cl-copy-bar" data-copy-module>
-              <button type="button" class="cl-copy-btn" data-copy-mode="link">Copiar link</button>
-              <span class="cl-copy-status" aria-live="polite"></span>
-            </div>
-          </section>
-          ${renderizarProdutos(produtos)}
-        `;
-      } else {
-        textoAtualVoz = `${guia.titulo}. ${guia.resposta_voz || ""}${guia.nao_fazer ? " Atenção: " + guia.nao_fazer : ""}`;
-        const pill = [guia.superficie, guia.sujeira].filter(Boolean).join(" • ");
-        resultArea.innerHTML = `
-          <section class="card" id="resultCard">
-            ${pill ? `<div class="tag-pill">${escaparHtml(pill)}</div>` : ""}
-            <h2>${escaparHtml(guia.titulo)}</h2>
-            <p class="answer-text">${escaparHtml(guia.resposta_voz)}</p>
-            <div class="voice-controls">
-              <button type="button" class="btn-voice" id="btnReplayVoice">🔊 Ouvir novamente</button>
-              <button type="button" class="btn-voice stop" id="btnStopVoice">⏹ Parar voz</button>
-            </div>
-            <div class="cl-copy-bar" data-copy-module>
-              <button type="button" class="cl-copy-btn" data-copy-mode="guia">Copiar guia</button>
-              ${produtoPrincipal ? `<button type="button" class="cl-copy-btn" data-copy-mode="link">Copiar link</button>` : ""}
-              <span class="cl-copy-status" aria-live="polite"></span>
-            </div>
-            ${guia.nao_fazer ? `<div class="warning-box"><strong>O que NÃO fazer:</strong> ${escaparHtml(guia.nao_fazer)}</div>` : ""}
-          </section>
-          ${renderizarProdutos(produtos)}
-        `;
-      }
+      textoAtualVoz = resposta;
+      pararVoz();
 
-      document.getElementById("btnReplayVoice")?.addEventListener("click", () => falar(textoAtualVoz));
+      resultArea.innerHTML = `
+        <section class="card">
+          ${tag ? `<div class="tag-pill">${escaparHtml(tag)}</div>` : ""}
+          <h2>${escaparHtml(titulo)}</h2>
+          <p class="answer-text">${escaparHtml(resposta)}</p>
+          <div class="voice-controls">
+            <button type="button" class="btn-voice" id="btnPlayVoice">🔊 Ouvir novamente</button>
+            <button type="button" class="btn-voice stop" id="btnStopVoice">⏹ Parar voz</button>
+          </div>
+          <div class="cl-copy-bar" data-copy-module>
+            <button type="button" class="cl-copy-btn" data-copy-mode="guia">Copiar guia</button>
+            <button type="button" class="cl-copy-btn" data-copy-mode="link">Copiar link</button>
+            <span class="cl-copy-status"></span>
+          </div>
+          ${guia?.nao_fazer ? `<div class="warning-box"><strong>O que NÃO fazer:</strong> ${escaparHtml(guia.nao_fazer)}</div>` : ""}
+        </section>
+        ${renderizarProdutos(produtos)}
+      `;
+
+      document.getElementById("btnPlayVoice")?.addEventListener("click", () => falar(textoAtualVoz));
       document.getElementById("btnStopVoice")?.addEventListener("click", pararVoz);
+      initModuloCopiar(resultArea, { guia, produto: produtos[0] || null });
+      atualizarSticky(produtos, isFallback);
 
-      const cardEl = document.getElementById("resultCard");
-      initModuloCopiar(cardEl, { guia, produto: produtoPrincipal });
+      if (isFallback && consulta) {
+        registrarPendenteAPI(consulta);
+      }
+    }
 
-      atualizarBanner(guia, produtoPrincipal);
-      falar(textoAtualVoz);
+    async function executarBusca(consulta) {
+      const termo = (consulta || "").trim();
+      if (!termo) return;
+      searchInput.value = termo;
+      const guiaApi = await buscarGuiaAPI(termo);
+      const guia = guiaApi || buscarGuiaLocal(termo);
+      renderizarResultado(guia, termo);
     }
 
     searchForm.addEventListener("submit", (e) => {
@@ -839,59 +692,33 @@
       executarBusca(searchInput.value);
     });
 
-    document.getElementById("quickChips").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      executarBusca(btn.getAttribute("data-q"));
+    document.querySelectorAll("#quickChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => executarBusca(chip.dataset.q || ""));
     });
 
-    // Busca por voz (Microfone)
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      const rec = new SpeechRec();
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const rec = new SpeechRecognition();
       rec.lang = "pt-BR";
       rec.interimResults = false;
-      rec.maxAlternatives = 1;
-
       btnMic.addEventListener("click", () => {
-        try {
-          pararVoz();
-          btnMic.classList.add("listening");
-          rec.start();
-        } catch (_) {
-          btnMic.classList.remove("listening");
-        }
+        btnMic.classList.add("listening");
+        try { rec.start(); } catch { btnMic.classList.remove("listening"); }
       });
-
-      rec.onresult = (e) => {
+      rec.onresult = (ev) => {
+        const transcricao = ev.results?.[0]?.[0]?.transcript || "";
         btnMic.classList.remove("listening");
-        const fala = e.results?.[0]?.[0]?.transcript || "";
-        if (fala) executarBusca(fala);
+        if (transcricao) executarBusca(transcricao);
       };
-
-      rec.onerror = (e) => {
+      rec.onerror = () => {
         btnMic.classList.remove("listening");
-        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-          abrirModal("Permissão do microfone", "Autorize o uso do microfone nas configurações do navegador para pesquisar por voz.");
-        }
+        abrirModal("Voz indisponível", "Não foi possível capturar o áudio. Digite a sua pergunta na barra de busca.");
       };
-
-      rec.onend = () => {
-        btnMic.classList.remove("listening");
-      };
+      rec.onend = () => btnMic.classList.remove("listening");
     } else {
       btnMic.addEventListener("click", () => {
-        abrirModal("Microfone não suportado", "Seu navegador não oferece reconhecimento de voz direto. Digite sua pergunta na barra de busca.");
+        abrirModal("Voz não suportada", "Seu navegador não suporta busca por voz. Digite a pergunta acima.");
       });
-    }
-
-    // Botão Instalar App (PWA) + fallback de download direto
-    const jaInstalado =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true;
-
-    if (jaInstalado) {
-      btnInstall.classList.add("hidden");
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -900,53 +727,33 @@
       btnInstall.classList.remove("hidden");
     });
 
-    window.addEventListener("appinstalled", () => {
+    btnInstall.addEventListener("click", async () => {
+      if (!deferredPrompt) {
+        abrirModal("Instalar app", "Use o menu do navegador e toque em 'Adicionar à tela inicial'.");
+        return;
+      }
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
       deferredPrompt = null;
       btnInstall.classList.add("hidden");
     });
 
-    btnInstall.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        if (outcome === "accepted") {
-          btnInstall.classList.add("hidden");
-        }
-        return;
-      }
-
-      const atalhoHtml = '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://como-limpar.pages.dev/"><title>Como limpar</title>';
-      const blob = new Blob([atalhoHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Como-limpar-atalho.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    });
-
-    // Carregar JSONs e registrar Service Worker
-    async function iniciar() {
-      try {
-        const [rDados, rProd] = await Promise.all([
-          fetch("./dados.json"),
-          fetch("./produtos.json")
-        ]);
-        if (rDados.ok) baseDados = await rDados.json();
-        if (rProd.ok) catalogoProdutos = await rProd.json();
-      } catch (err) {
-        console.error("Erro ao carregar dados:", err);
-      }
-
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    iniciar();
+    Promise.all([
+      fetch("./dados.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch("./produtos.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    ]).then(([dados, produtos]) => {
+      baseDados = Array.isArray(dados) ? dados : (dados?.items || []);
+      catalogoProdutos = Array.isArray(produtos) ? produtos : (produtos?.items || []);
+      if (baseDados.length) {
+        renderizarResultado(baseDados[0], "");
+      } else {
+        renderizarResultado(null, "");
+      }
+    });
   </script>
 </body>
 </html>
